@@ -1,0 +1,18 @@
+{
+  "name": "da-luana",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website and booking system for the B&B Da Luana, San Giovanni Suergiu",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "test": "node --test",
+    "weave": "node scripts/weave.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemailer": "^11.1.0"
+  }
+}
