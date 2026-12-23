@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import nodemailer from 'nodemailer';
+import { extraAmount } from '../public/js/price.js';
 import { extras as extraConfig, roomTypes, site } from './config.js';
 import { dictionaries, fill, formatters } from './i18n/index.js';
 import { html } from './html.js';
@@ -10,11 +11,8 @@ function rowsFor(b, lang) {
   const t = dictionaries[lang], f = formatters(lang), m = t.mail;
   const time = (text, value) => (value ? `, ${fill(text, { t: value })}` : '');
   const extra = ([name, x]) => {
-    const what = x.date ? `${t.extras[name]}, ${f.dayMonth(x.date)}` : t.extras[name];
-    const price = extraConfig[name].price;
-    const amount = b.unpriced.includes(name) || price === null
-      ? t.book.toConfirm.toLowerCase() : f.money(price * x.people * (x.mornings ?? 1));
-    return `${what}, ${f.count('people', x.people)}: ${amount}`;
+    const amount = extraAmount(extraConfig[name], x);
+    return `${t.extras[name]}, ${f.extra(x)}: ${amount === null ? t.book.toConfirm.toLowerCase() : f.money(amount)}`;
   };
   return [
     [m.code, [b.code]],
@@ -24,7 +22,7 @@ function rowsFor(b, lang) {
     [m.rooms, Object.entries(b.wanted).filter(([, n]) => n).map(([type, n]) =>
       `${n} × ${t.rooms[type]}, ${f.count('nights', b.nights)}: ${f.money(n * b.nights * roomTypes[type].price)}`)],
     [m.extras, Object.entries(b.extras).map(extra)],
-    [m.total, [f.money(b.total) + (b.unpriced.length ? ` + ${b.unpriced.map((x) => t.extras[x].toLowerCase()).join(', ')}` : '')]],
+    [m.total, [f.money(b.total) + (b.unpriced.length ? ` + ${b.unpriced.map((x) => t.extras[x]).join(', ')}` : '')]],
     [m.address, site.address ? [site.address] : []],
     [m.notes, b.notes ? [b.notes] : []],
   ].filter(([, lines]) => lines.length);
@@ -34,9 +32,9 @@ function layout({ lang, heading, intro, rows, closing }) {
   const text = [heading, ...intro, '', ...rows.map(([k, lines]) => `${k}: ${lines.join('\n  ')}`), '', ...closing].join('\n');
   const body = html`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
-<body style="margin:0;padding:24px 12px;background:#e4f1f2;font:16px/1.5 Helvetica,Arial,sans-serif;color:#0c2a3a">
+<body style="margin:0;padding:24px 12px;background:#dcecf8;font:16px/1.5 Helvetica,Arial,sans-serif;color:#0c2536">
 <table role="presentation" width="100%" style="max-width:560px;margin:0 auto;background:#fff;border-collapse:collapse">
-<tr><td style="background:#0a5a78;color:#fff;padding:20px 28px;font-size:24px;font-weight:bold">Da Luana</td></tr>
+<tr><td style="background:#0d3f63;color:#fff;padding:20px 28px;font-size:24px;font-weight:bold">Da Luana</td></tr>
 <tr><td style="padding:28px">
 <p style="margin:0 0 8px;font-size:20px;font-weight:bold">${heading}</p>
 ${intro.map((p) => html`<p style="margin:0 0 16px">${p}</p>`)}

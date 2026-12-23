@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
-import { extras as extraConfig, rooms, roomTypes, rules, site } from './config.js';
+import { extraAmount } from '../public/js/price.js';
+import { extras as extraConfig, rentals, rooms, roomTypes, rules, site } from './config.js';
 import { addDays, daysBetween, isDate, nightsOf, recurring, today } from './dates.js';
 
 /** A problem the guest can fix. `code` is translated in the browser. */
@@ -50,6 +51,14 @@ export function prepare(input, now = today(site.timezone)) {
     check(wholeNumber(masterclass.people, 1, guests), 'extras');
     extras.masterclass = { date: masterclass.date, people: masterclass.people };
   }
+  for (const item of rentals) {
+    const r = input.extras?.[item];
+    if (!r) continue;
+    // Any day of the stay counts, including the day of departure.
+    check(isDate(r.from) && r.from >= checkIn && wholeNumber(r.days, 1, nights + 1) && addDays(r.from, r.days - 1) <= checkOut, 'extras');
+    check(wholeNumber(r.quantity, 1, extraConfig[item].units), 'extras');
+    extras[item] = { from: r.from, days: r.days, quantity: r.quantity };
+  }
 
   const name = oneLine(input.name, 100);
   const email = oneLine(input.email, 200);
@@ -73,9 +82,9 @@ export function priceOf({ wanted, nights, extras }) {
   const unpriced = [];
   for (const [type, n] of Object.entries(wanted)) total += n * nights * roomTypes[type].price;
   for (const [name, x] of Object.entries(extras)) {
-    const { price } = extraConfig[name];
-    if (price === null) unpriced.push(name);
-    else total += price * x.people * (x.mornings ?? 1);
+    const amount = extraAmount(extraConfig[name], x);
+    if (amount === null) unpriced.push(name);
+    else total += amount;
   }
   return { total, unpriced };
 }
@@ -106,6 +115,13 @@ export function openStore(file) {
       booking_id INTEGER NOT NULL REFERENCES bookings(id),
       PRIMARY KEY (room_id, date)
     );
+    CREATE TABLE IF NOT EXISTS rentals (
+      booking_id INTEGER NOT NULL REFERENCES bookings(id),
+      item TEXT NOT NULL,
+      date TEXT NOT NULL,
+      quantity INTEGER NOT NULL,
+      PRIMARY KEY (booking_id, item, date)
+    );
   `);
 
   const q = {
@@ -113,6 +129,9 @@ export function openStore(file) {
     addBooking: db.prepare(`INSERT INTO bookings (code, request_id, status, check_in, check_out, room_ids, name, details, created_at)
                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`),
     addNight: db.prepare('INSERT INTO nights (room_id, date, booking_id) VALUES (?, ?, ?)'),
+    rented: db.prepare('SELECT item, date, SUM(quantity) AS n FROM rentals WHERE date >= ? AND date <= ? GROUP BY item, date'),
+    addRental: db.prepare('INSERT INTO rentals (booking_id, item, date, quantity) VALUES (?, ?, ?, ?)'),
+    freeRentals: db.prepare('DELETE FROM rentals WHERE booking_id = ?'),
     byRequest: db.prepare('SELECT * FROM bookings WHERE request_id = ?'),
     byId: db.prepare('SELECT * FROM bookings WHERE id = ?'),
     upcoming: db.prepare('SELECT * FROM bookings WHERE check_out >= ? ORDER BY check_in, id'),
@@ -156,8 +175,16 @@ export function openStore(file) {
     return taken;
   }
 
+  /** { item: { day: how many are rented out } } for from <= day <= to */
+  function rentedOut(from, to) {
+    const rented = Object.fromEntries(rentals.map((item) => [item, {}]));
+    for (const { item, date, n } of q.rented.all(from, to)) if (rented[item]) rented[item][date] = n;
+    return rented;
+  }
+
   return {
     takenNights,
+    rentedOut,
 
     /** Returns { booking, isNew }. Sending the same request twice returns the first booking. */
     book(input) {
@@ -172,7 +199,16 @@ export function openStore(file) {
           if (free.length < n) throw new BookingError('taken', 409);
           return free.slice(0, n).map((r) => r.id);
         });
+        const rented = rentedOut(checkIn, checkOut);
+        const rentalDays = rentals.filter((item) => details.extras[item]).flatMap((item) => {
+          const { from, days, quantity } = details.extras[item];
+          return nightsOf(from, addDays(from, days)).map((date) => ({ item, date, quantity }));
+        });
+        for (const { item, date, quantity } of rentalDays) {
+          if ((rented[item][date] ?? 0) + quantity > extraConfig[item].units) throw new BookingError('rented', 409);
+        }
         const booking = insert({ status: 'confirmed', checkIn, checkOut, roomIds, name, requestId, details: { ...details, wanted } });
+        for (const { item, date, quantity } of rentalDays) q.addRental.run(booking.id, item, date, quantity);
         return { booking, isNew: true };
       });
     },
@@ -187,9 +223,10 @@ export function openStore(file) {
       });
     },
 
-    /** Cancels a booking or block and frees its nights. */
+    /** Cancels a booking or block and frees its nights and rentals. */
     cancel: (id) => transaction(() => {
       q.freeNights.run(id);
+      q.freeRentals.run(id);
       return q.cancel.run(id).changes > 0;
     }),
 

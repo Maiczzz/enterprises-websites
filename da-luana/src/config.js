@@ -29,11 +29,17 @@ export const rooms = [
   { id: 'standard-2', type: 'standard' },
 ];
 
+// Prices in cents.
 export const extras = {
-  breakfast: { price: null }, // cents, per person per morning
-  barbecue: { price: null }, // cents, per person
-  masterclass: { price: 7000, firstDate: '2027-01-09', everyDays: 14 }, // cents, per person
+  breakfast: { price: 1500 }, // per person per morning
+  barbecue: { price: 5000, perPerson: false }, // one price for the whole dinner; true = for each person
+  masterclass: { price: 7000, firstDate: '2027-01-09', everyDays: 14 }, // per person
+  // Rentals, per day. `units` is how many you own: the site never rents out more than that on one day.
+  car: { price: 3000, units: 1 },
+  sup: { price: 4000, units: 1 },
+  kite: { price: 4000, units: 1 },
 };
+export const rentals = Object.keys(extras).filter((name) => extras[name].units);
 
 export const rules = {
   minNoticeDays: 1, // earliest arrival: tomorrow
@@ -46,6 +52,6 @@ export function missingSettings() {
   return [
     ...['email', 'phone', 'address', 'owner', 'cin', 'iun', 'checkInFrom', 'checkOutBy']
       .filter((k) => !site[k]).map((k) => `site.${k}`),
-    ...['breakfast', 'barbecue'].filter((k) => extras[k].price === null).map((k) => `extras.${k}.price`),
+    ...Object.keys(extras).filter((k) => extras[k].price === null).map((k) => `extras.${k}.price`),
   ];
 }

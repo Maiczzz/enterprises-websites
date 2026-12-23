@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
+import { extraAmount } from '../public/js/price.js';
 import { openStore, prepare } from '../src/bookings.js';
 import { extras, site } from '../src/config.js';
 import { addDays, recurring, today } from '../src/dates.js';
@@ -23,10 +24,33 @@ test('prices rooms per night and the masterclass per person', () => {
   assert.equal(p.total, 2 * (9000 + 7000) + 3 * 7000);
 });
 
-test('extras without a price are listed, not silently charged as zero', () => {
-  const p = prepare(request({ extras: { breakfast: true } }));
-  assert.equal(p.total, 27000);
-  assert.deepEqual(p.unpriced, extras.breakfast.price === null ? ['breakfast'] : []);
+test('prices breakfast per person per day, the cooked barbecue once, rentals per day', () => {
+  const p = prepare(request({ extras: {
+    breakfast: true, barbecue: { date: day(10), people: 2 },
+    car: { from: day(10), days: 4, quantity: 1 }, sup: { from: day(11), days: 1, quantity: 1 },
+  } }));
+  assert.equal(p.total, 3 * 9000 + 2 * 3 * 1500 + 5000 + 4 * 3000 + 4000);
+});
+
+test('an extra without a price gives null, not zero', () => {
+  assert.equal(extraAmount({ price: null }, { people: 2 }), null);
+});
+
+test('one car cannot be rented twice on the same day, and a refusal books nothing', () => {
+  const car = (from, days) => ({ car: { from: day(from), days, quantity: 1 } });
+  const { booking } = store.book(request({ extras: car(10, 2) }));
+  const second = (from, days) => () => store.book(request({ rooms: { standard: 1 }, extras: car(from, days) }));
+  assert.throws(second(11, 2), fails('rented'));
+  assert.deepEqual(store.takenNights(day(0), day(30))['standard-1'], []);
+  assert.ok(second(12, 2)().isNew);
+  assert.deepEqual(Object.keys(store.rentedOut(day(0), day(30)).car), [day(10), day(11), day(12), day(13)]);
+  store.cancel(booking.id);
+  assert.deepEqual(Object.keys(store.rentedOut(day(0), day(30)).car), [day(12), day(13)]);
+});
+
+test('rentals must fit inside the stay', () => {
+  for (const car of [{ from: day(9), days: 1, quantity: 1 }, { from: day(13), days: 2, quantity: 1 }, { from: day(10), days: 0, quantity: 1 }, { from: day(10), days: 1, quantity: 9 }])
+    assert.throws(() => prepare(request({ extras: { car } })), fails('extras'));
 });
 
 test('a booked room cannot be booked again on overlapping nights', () => {

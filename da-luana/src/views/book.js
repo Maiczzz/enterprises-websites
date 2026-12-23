@@ -1,8 +1,8 @@
-import { extras, rooms, roomTypes, rules, site } from '../config.js';
+import { extras, rentals, rooms, roomTypes, rules, site } from '../config.js';
 import { addDays, recurring, today } from '../dates.js';
 import { dictionaries } from '../i18n/index.js';
 import { html, json } from '../html.js';
-import { contactLinks, layout } from './layout.js';
+import { asset, contactLinks, layout } from './layout.js';
 
 export function bookPage(lang) {
   const t = dictionaries[lang], b = t.book;
@@ -11,7 +11,7 @@ export function bookPage(lang) {
   const boot = {
     lang, locale: t.locale, t: b, roomNames: t.rooms, extraNames: t.extras,
     rooms, roomTypes, first, last, maxNights: rules.maxNights,
-    prices: Object.fromEntries(Object.entries(extras).map(([k, x]) => [k, x.price])),
+    extras: Object.fromEntries(Object.entries(extras).map(([k, { price, perPerson, units }]) => [k, { price, perPerson, units }])), rentals,
     classDates: recurring(extras.masterclass, first, last),
   };
   const field = (id, type, autocomplete, hint) => html`
@@ -65,6 +65,6 @@ export function bookPage(lang) {
     <aside id="summary" aria-label="${b.summary}"></aside>
   </div>`;
   const head = html`<script type="application/json" id="boot">${json(boot)}</script>
-  <script type="module" src="/js/book.js"></script>`;
+  <script type="module" src="${asset('/js/book.js')}"></script>`;
   return layout({ lang, path: '/book', title: b.title, description: b.description, body, head });
 }

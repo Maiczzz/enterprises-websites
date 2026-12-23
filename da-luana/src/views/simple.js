@@ -1,7 +1,7 @@
 import { site } from '../config.js';
 import { dictionaries, fill } from '../i18n/index.js';
 import { html } from '../html.js';
-import { areaCredits, exampleSources, photosOf } from '../photos.js';
+import { sardiniaCredits, exampleSources, photosOf } from '../photos.js';
 import { layout } from './layout.js';
 
 export function privacyPage(lang) {
@@ -24,7 +24,7 @@ export function creditsPage(lang) {
     lang, path: '/credits', title: `${c.title} | Da Luana`,
     body: html`<article class="band prose"><h1>${c.title}</h1>
       <h2>${c.area}</h2><p>${c.areaText}</p>
-      <ul>${areaCredits.map((p) => html`<li><a href="${p.source}">${p.title}</a> ${c.by} ${p.by}, <a href="${p.licenseUrl}">${p.license}</a></li>`)}</ul>
+      <ul>${sardiniaCredits.filter((p) => !p.example || !photosOf(p.example).length).map((p) => html`<li><a href="${p.source}">${p.title}</a> ${c.by} ${p.by}, <a href="${p.licenseUrl}">${p.license}</a></li>`)}</ul>
       ${examples.length > 0 && html`<h2>${c.examples}</h2><p>${c.examplesText}</p>
       <ul>${examples.map(([name, url]) => html`<li><a href="${url}">${photos[name]}</a></li>`)}</ul>`}</article>`,
   });

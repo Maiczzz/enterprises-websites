@@ -1,6 +1,10 @@
+import { statSync } from 'node:fs';
 import { site } from '../config.js';
 import { dictionaries } from '../i18n/index.js';
 import { html } from '../html.js';
+
+/** Adds the file's date to its address, so browsers fetch it again whenever it changes. */
+export const asset = (path) => `${path}?v=${Math.round(statSync(new URL(`../../public${path}`, import.meta.url)).mtimeMs).toString(36)}`;
 
 export const contactLinks = () => html`
   ${site.email && html`<a href="mailto:${site.email}">${site.email}</a>`}
@@ -15,7 +19,7 @@ export function layout({ lang, path, title, description, body, head, status, ove
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   ${description && html`<meta name="description" content="${description}">`}
-  <meta name="theme-color" content="#0a5a78">
+  <meta name="theme-color" content="#0d3f63">
   ${!status && html`
   <link rel="canonical" href="${site.url}/${lang}${path}">
   <link rel="alternate" hreflang="en" href="${site.url}/en${path}">
@@ -23,7 +27,7 @@ export function layout({ lang, path, title, description, body, head, status, ove
   <link rel="alternate" hreflang="x-default" href="${site.url}/en${path}">`}
   <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="${asset('/css/site.css')}">
   ${head}
 </head>
 <body>
@@ -33,6 +37,7 @@ export function layout({ lang, path, title, description, body, head, status, ove
     <nav>
       <a href="/${lang}#rooms">${t.nav.rooms}</a>
       <a href="/${lang}#extras">${t.nav.extras}</a>
+      <a href="/${lang}#rent">${t.nav.rent}</a>
       <a href="/${lang}#area">${t.nav.area}</a>
     </nav>
     <a class="lang" href="/${other}${path}" hreflang="${other}" lang="${other}">${t.otherLang}</a>

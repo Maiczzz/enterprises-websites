@@ -34,16 +34,22 @@ export function createApp({ store, mailer, adminPassword, trustProxy = false }) 
       'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Cache-Control': 'no-cache',
     });
     next();
   });
-  app.use(express.static(fileURLToPath(new URL('../public', import.meta.url)), { index: false, maxAge: '1h' }));
+  app.use(express.static(fileURLToPath(new URL('../public', import.meta.url)), {
+    index: false,
+    maxAge: '1h',
+    // Styles and scripts are checked for changes on every visit, so nobody keeps seeing an old design.
+    setHeaders: (res, file) => { if (/\.(css|js)$/.test(file)) res.set('Cache-Control', 'no-cache'); },
+  }));
 
   /* ---------- pages ---------- */
   app.get('/', (req, res) => res.vary('Accept-Language').redirect(302, `/${req.acceptsLanguages('en', 'it') || 'en'}`));
   for (const lang of ['en', 'it']) {
     app.get(`/${lang}`, (req, res) => res.send(homePage(lang)));
-    app.get(`/${lang}/book`, (req, res) => res.set('Cache-Control', 'no-cache').send(bookPage(lang)));
+    app.get(`/${lang}/book`, (req, res) => res.send(bookPage(lang)));
     app.get(`/${lang}/privacy`, (req, res) => res.send(privacyPage(lang)));
     app.get(`/${lang}/credits`, (req, res) => res.send(creditsPage(lang)));
   }
@@ -52,7 +58,8 @@ export function createApp({ store, mailer, adminPassword, trustProxy = false }) 
   /* ---------- booking ---------- */
   app.get('/api/availability', (req, res) => {
     const now = today(site.timezone);
-    res.set('Cache-Control', 'no-store').json(store.takenNights(now, addDays(now, rules.horizonDays)));
+    const end = addDays(now, rules.horizonDays);
+    res.set('Cache-Control', 'no-store').json({ rooms: store.takenNights(now, end), rentals: store.rentedOut(now, end) });
   });
 
   const bookingLimit = hourlyLimit(5);

@@ -41,7 +41,7 @@ test('booking blocks the nights, emails once and hides personal data', async () 
   assert.deepEqual([a.status, b.status].sort(), [200, 201]);
   assert.equal(announced.length, 1);
   const free = await (await fetch(`${base}/api/availability`)).json();
-  assert.deepEqual(free, { premium: [day(5), day(6)], 'standard-1': [], 'standard-2': [] });
+  assert.deepEqual(free.rooms, { premium: [day(5), day(6)], 'standard-1': [], 'standard-2': [] });
   const clash = await post(stay({ requestId: 'r2' }));
   assert.equal(clash.status, 409);
   assert.deepEqual(await clash.json(), { error: 'taken' });

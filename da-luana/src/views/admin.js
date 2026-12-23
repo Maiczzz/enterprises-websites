@@ -3,6 +3,7 @@ import { rooms, site } from '../config.js';
 import { today } from '../dates.js';
 import { dictionaries, formatters } from '../i18n/index.js';
 import { html } from '../html.js';
+import { asset } from './layout.js';
 
 const f = formatters('it'), t = dictionaries.it;
 const roomName = (id) => ({ premium: 'Premium', 'standard-1': 'Standard 1', 'standard-2': 'Standard 2' })[id] ?? id;
@@ -14,11 +15,11 @@ const cancelForm = (b, label, question) => html`
 
 export function adminPage(list, message) {
   const bookings = list.filter((b) => b.status !== 'blocked' ), blocks = list.filter((b) => b.status === 'blocked');
-  const extra = ([name, x]) => html`<br>${t.extras[name]}: ${f.count('people', x.people)}${x.date && `, ${f.dayMonth(x.date)}`}`;
+  const extra = ([name, x]) => html`<br>${t.extras[name]}: ${f.extra(x)}`;
   return html`<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Prenotazioni | Da Luana</title>
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/site.css"></head>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${asset('/css/site.css')}"></head>
 <body><header class="top"><a class="brand" href="/it">Da Luana</a></header>
 <main class="band admin">
   <h1>Prenotazioni</h1>

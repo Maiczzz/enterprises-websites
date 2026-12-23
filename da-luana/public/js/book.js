@@ -1,7 +1,9 @@
 // The booking page: calendar, rooms, extras, live price and confirmation.
 // Prices shown here are only a preview; the server works out the real total.
+import { extraAmount } from './price.js';
+
 const boot = JSON.parse(document.getElementById('boot').textContent);
-const { t, lang, locale, rooms, roomTypes, first, last, maxNights, prices, classDates, roomNames, extraNames } = boot;
+const { t, lang, locale, rooms, roomTypes, first, last, maxNights, extras, rentals, classDates, roomNames, extraNames } = boot;
 const $ = (id) => document.getElementById(id);
 const types = Object.keys(roomTypes);
 const CONTACT = ['name', 'email', 'phone', 'notes'];
@@ -38,9 +40,10 @@ function draw(el, markup) {
 const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const state = {
   checkIn: null, checkOut: null, guests: 2, rooms: Object.fromEntries(types.map((x) => [x, 0])),
-  breakfast: false, barbecue: null, masterclass: null, month: first.slice(0, 7), requestId: newId(),
+  breakfast: false, barbecue: null, masterclass: null, ...Object.fromEntries(rentals.map((x) => [x, null])), month: first.slice(0, 7), requestId: newId(),
 };
 let taken = null; // { roomId: Set of nights }
+let rented = {}; // { item: { day: how many are out } }
 
 const load = () => { try { return JSON.parse(sessionStorage.getItem('stay')); } catch { return null; } };
 const save = () => {
@@ -86,6 +89,16 @@ const chosenBeds = () => sleeps((x) => state.rooms[x]);
 const classOptions = () => classDates.filter((d) => d >= state.checkIn && d <= state.checkOut);
 const evenings = () => Array.from({ length: nights() }, (_, i) => addDays(state.checkIn, i));
 
+/* Rentals are by the day, and the day of departure counts too. */
+const stayDays = () => [...evenings(), state.checkOut];
+const leftOn = (item, day) => extras[item].units - (rented[item]?.[day] ?? 0);
+const rentStarts = (item) => stayDays().filter((d) => leftOn(item, d) > 0);
+function longestRent(item, from, quantity) {
+  let n = 0;
+  for (let d = from; d <= state.checkOut && leftOn(item, d) >= quantity; d = addDays(d, 1)) n++;
+  return n;
+}
+
 /** Drops choices that no longer fit the dates or the group. */
 function tidy() {
   if (state.checkIn && !anyFree(state.checkIn)) state.checkIn = state.checkOut = null;
@@ -95,6 +108,14 @@ function tidy() {
   if (state.barbecue && !evenings().includes(state.barbecue.date)) state.barbecue.date = state.checkIn;
   if (state.masterclass && !classOptions().includes(state.masterclass.date)) {
     state.masterclass = classOptions().length ? { ...state.masterclass, date: classOptions()[0] } : null;
+  }
+  for (const item of rentals) {
+    const r = state[item], starts = rentStarts(item);
+    if (!r) continue;
+    if (!starts.length) { state[item] = null; continue; }
+    if (!starts.includes(r.from)) r.from = starts[0];
+    r.quantity = Math.min(r.quantity, leftOn(item, r.from));
+    r.days = Math.min(r.days, longestRent(item, r.from, r.quantity));
   }
   for (const x of [state.barbecue, state.masterclass]) if (x) x.people = Math.min(x.people, state.guests);
 }
@@ -233,28 +254,46 @@ function drawExtras() {
   const when = (name, list, label) => state[name] ? `<div class="when">
       <div class="field"><label for="${name}-date">${esc(label)}</label><select id="${name}-date" data-key="${name}-date" data-extra="${name}">
         ${list.map((d) => `<option value="${d}" ${d === state[name].date ? 'selected' : ''}>${esc(midDate(d))}</option>`).join('')}</select></div>
-      <div><span class="label">${esc(t.people)}</span>${stepper(name, state[name].people, 1, state.guests, `${extraNames[name]}, ${t.people}`)}</div></div>` : '';
+      <div><span class="label">${esc(t.people)}</span>${stepper(`${name}.people`, state[name].people, 1, state.guests, `${extraNames[name]}, ${t.people}`)}</div></div>` : '';
+  const rental = (item) => {
+    const r = state[item], starts = rentStarts(item);
+    const more = r ? `<div class="when">
+      <div class="field"><label for="${item}-from">${esc(t.from)}</label><select id="${item}-from" data-key="${item}-from" data-from="${item}">
+        ${starts.map((d) => `<option value="${d}" ${d === r.from ? 'selected' : ''}>${esc(midDate(d))}</option>`).join('')}</select></div>
+      <div><span class="label">${esc(t.days)}</span>${stepper(`${item}.days`, r.days, 1, longestRent(item, r.from, r.quantity), `${extraNames[item]}, ${t.days}`)}</div>
+      ${extras[item].units > 1 ? `<div><span class="label">${esc(t.quantity)}</span>${stepper(`${item}.quantity`, r.quantity, 1, leftOn(item, r.from), `${extraNames[item]}, ${t.quantity}`)}</div>` : ''}</div>` : '';
+    return row(item, starts.length ? t[`${item}Line`] : t.rentedOut, more, !starts.length);
+  };
   const row = (name, line, more = '', off = false) => `<li class="choice${state[name] ? ' on' : ''}">
       <label><input type="checkbox" data-key="${name}" data-check="${name}" ${state[name] ? 'checked' : ''} ${off ? 'disabled' : ''}>
         <span><strong>${esc(extraNames[name])}</strong><span>${esc(line)}</span></span></label>
-      <p class="price">${prices[name] === null ? `<span>${esc(t.priceToConfirm)}</span>` : `<strong>${money(prices[name])}</strong><span>${esc(t.units[name])}</span>`}</p>${more}</li>`;
+      <p class="price">${extras[name].price === null ? `<span>${esc(t.priceToConfirm)}</span>` : `<strong>${money(extras[name].price)}</strong><span>${esc(t.units[name])}</span>`}</p>${more}</li>`;
   const noClass = upcoming.length ? fill(t.noClass, { dates: upcoming.map(midDate).join('; ') }) : t.noClassEver;
-  draw($('extra-list'), `<ul class="choices">
+  draw($('extra-list'), `<h3>${esc(t.foodTitle)}</h3><ul class="choices">
     ${row('breakfast', t.breakfastLine)}
     ${row('barbecue', t.barbecueLine, when('barbecue', evenings(), t.evening))}
-    ${row('masterclass', options.length ? t.masterclassLine : noClass, when('masterclass', options, t.day), !options.length)}</ul>`);
+    ${row('masterclass', options.length ? t.masterclassLine : noClass, when('masterclass', options, t.day), !options.length)}</ul>
+    <h3>${esc(t.rentTitle)}</h3><ul class="choices">${rentals.map(rental).join('')}</ul>`);
 }
 $('extra-list').addEventListener('change', (e) => {
-  const { check, extra } = e.target.dataset;
+  const { check, extra, from } = e.target.dataset;
   if (check === 'breakfast') state.breakfast = e.target.checked;
-  else if (check) state[check] = e.target.checked ? { date: check === 'barbecue' ? state.checkIn : classOptions()[0], people: state.guests } : null;
+  else if (rentals.includes(check)) {
+    const start = rentStarts(check)[0];
+    state[check] = e.target.checked ? { from: start, days: Math.min(nights(), longestRent(check, start, 1)), quantity: 1 } : null;
+  } else if (check) state[check] = e.target.checked ? { date: check === 'barbecue' ? state.checkIn : classOptions()[0], people: state.guests } : null;
   else if (extra) state[extra].date = e.target.value;
+  else if (from) state[from].from = e.target.value;
   showError('extras');
   update();
 });
 $('extra-list').addEventListener('click', (e) => {
   const { step, by } = e.target.closest('button')?.dataset ?? {};
-  if (step) { state[step].people += +by; update(); }
+  if (!step) return;
+  const [name, field] = step.split('.');
+  state[name][field] += +by;
+  showError('extras');
+  update();
 });
 
 /* ---------- price summary ---------- */
@@ -262,8 +301,10 @@ function linesFor(s) {
   const lines = types.filter((x) => s.rooms[x]).map((x) =>
     [`${s.rooms[x]} × ${roomNames[x]}, ${count('nights', s.nights)}`, s.rooms[x] * s.nights * roomTypes[x].price]);
   for (const [name, x] of Object.entries(s.extras)) {
-    lines.push([`${extraNames[name]}, ${count('people', x.people)}${x.date ? `, ${midDate(x.date)}` : ''}`,
-      prices[name] === null ? null : prices[name] * x.people * (x.mornings ?? 1)]);
+    const what = x.days
+      ? `${x.quantity > 1 ? `${x.quantity} × ` : ''}${fill(t.daysFrom, { days: count('days', x.days), date: midDate(x.from) })}`
+      : `${count('people', x.people)}${x.date ? `, ${midDate(x.date)}` : ''}`;
+    lines.push([`${extraNames[name]}, ${what}`, extraAmount(extras[name], x)]);
   }
   return lines;
 }
@@ -271,7 +312,7 @@ function chosenExtras() {
   const x = {};
   if (state.breakfast) x.breakfast = { people: state.guests, mornings: nights() };
   if (state.barbecue) x.barbecue = state.barbecue;
-  if (state.masterclass) x.masterclass = state.masterclass;
+  for (const name of ['masterclass', ...rentals]) if (state[name]) x[name] = state[name];
   return x;
 }
 const stayDates = (s) => `<p class="stay"><strong>${esc(midDate(s.checkIn))}</strong> → <strong>${esc(midDate(s.checkOut))}</strong><br>${esc(count('nights', s.nights))}, ${esc(count('guests', s.guests))}</p>`;
@@ -358,9 +399,9 @@ $('form').addEventListener('submit', async (e) => {
   }
   button.disabled = false;
   button.textContent = t.submit;
-  if (error === 'taken' || error === 'dates') {
+  if (['taken', 'dates', 'rented'].includes(error)) {
     await loadDates();
-    const place = ready() ? 'rooms' : 'dates';
+    const place = !ready() ? 'dates' : error === 'rented' ? 'extras' : 'rooms';
     showError(place, t.errors[error]);
     goTo($(place));
   } else if (fieldProblem[error]) {
@@ -390,7 +431,8 @@ async function loadDates() {
     const answer = await fetch('/api/availability', { cache: 'no-store' });
     if (!answer.ok) throw new Error(answer.status);
     const data = await answer.json();
-    taken = Object.fromEntries(rooms.map((r) => [r.id, new Set(data[r.id])]));
+    taken = Object.fromEntries(rooms.map((r) => [r.id, new Set(data.rooms[r.id])]));
+    rented = data.rentals;
     update();
   } catch {
     if (taken) return;

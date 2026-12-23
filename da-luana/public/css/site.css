@@ -4,8 +4,8 @@
 /* Colours of the sea and sand at Porto Pino */
 :root {
   color-scheme: light;
-  --ink: #0c2a3a; --soft: #4d626d; --line: #cdd9de; --white: #fff;
-  --sea: #0a5a78; --sea-dark: #07435a; --tint: #e4f1f2; --note: #fdeebb; --error: #b3261e;
+  --ink: #0c2536; --soft: #4a5f6e; --line: #c6d7e4; --white: #fff;
+  --sea: #0d3f63; --sea-dark: #082b46; --tint: #dcecf8; --note: #fdeebb; --error: #b3261e;
   --gutter: max(5vw, 18px, calc((100vw - 1240px) / 2));
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -24,7 +24,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; }
-.over :focus-visible, .hero :focus-visible, .sea :focus-visible, footer :focus-visible { outline-color: #fff; }
+.over :focus-visible, .hero :focus-visible, .class :focus-visible, footer :focus-visible { outline-color: #fff; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; background: var(--white); padding: 12px; z-index: 9; }
 .label { font-weight: 650; }
@@ -39,11 +39,10 @@ button { cursor: pointer; touch-action: manipulation; }
 
 .band { padding: clamp(56px, 8vw, 120px) var(--gutter); }
 .tint { background: var(--tint); }
-.sea { background: var(--sea); color: #fff; }
 
 /* ---------- header and footer ---------- */
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 18px var(--gutter); border-bottom: 1px solid var(--line); }
-.top.over { position: absolute; inset: 0 0 auto; z-index: 2; border: 0; color: #fff; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 18px var(--gutter); background: var(--tint); }
+.top.over { position: absolute; inset: 0 0 auto; z-index: 2; background: none; color: #fff; }
 .over .button { background: #fff; color: var(--ink); }
 .over .button:hover { background: var(--tint); }
 .brand { font-size: 1.8rem; text-decoration: none; margin: 0; }
@@ -81,7 +80,7 @@ footer p { margin: 0 0 .4em; }
 
 /* ---------- included ---------- */
 .included { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); }
-.included dl div { padding: 18px 0; border-top: 1px solid rgb(12 42 58 / .2); }
+.included dl div { padding: 18px 0; border-top: 1px solid rgb(12 37 54 / .2); }
 .included dt, .places dt { font-size: 1.4rem; margin-bottom: 4px; }
 /* two photos of different size, one overlapping the other */
 .house { position: relative; min-height: 440px; }
@@ -91,13 +90,26 @@ footer p { margin: 0 0 .4em; }
 
 /* ---------- extras ---------- */
 .table { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 72px) clamp(28px, 4vw, 56px); margin-top: 40px; }
-.table article > h3 { margin: 20px 0 8px; }
-.table article:not(.feature) .photo { aspect-ratio: 3 / 2; }
-.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; align-items: center; }
-.feature .photo { aspect-ratio: auto; height: clamp(280px, 38vw, 520px); }
-.feature > div { padding-left: clamp(24px, 4vw, 64px); }
-.feature h3 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); margin-bottom: .5em; }
-.feature .label { margin: 1.4em 0 .4em; }
+.table .photo { aspect-ratio: 3 / 2; }
+.table.three { grid-template-columns: repeat(3, 1fr); }
+.table .line { margin: 18px 0 6px; }
+.table article p:last-child { margin: 0; max-width: 34em; }
+
+/* the masterclass: the one dark, full-width moment of the page */
+.class { display: grid; grid-template-columns: 1fr 1fr; background: var(--sea); color: #fff; }
+.class .photo { aspect-ratio: auto; min-height: 520px; }
+.class .photo:not(.strip) img { position: absolute; inset: 0; }
+.class > div { padding: clamp(40px, 6vw, 96px) var(--gutter) clamp(40px, 6vw, 96px) clamp(24px, 5vw, 80px); }
+.class h2 { font-size: clamp(2.3rem, 4.2vw, 3.7rem); }
+.class ol { margin: 28px 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.class li { font-weight: 600; }
+.class ol li { counter-increment: step; display: flex; align-items: center; gap: 10px; }
+.class ol li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid #fff; border-radius: 50%; font-weight: 600; }
+.class dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px 24px; padding: 22px 0; border-block: 1px solid rgb(255 255 255 / .35); }
+.class dt { font-size: clamp(1.4rem, 2vw, 1.9rem); }
+.class .label { margin: 24px 0 8px; }
+.class .dates li { color: var(--ink); }
+.class .button { margin-top: 28px; }
 .dates { display: flex; flex-wrap: wrap; gap: 8px; }
 .dates li { background: var(--tint); padding: 6px 14px; border-radius: 99px; }
 
@@ -107,7 +119,7 @@ footer p { margin: 0 0 .4em; }
 .sights h3 { margin: 18px 0 6px; }
 .sights p { margin: 0; max-width: 26em; }
 .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(18px, 2.4vw, 36px); }
-.places div { border-top: 1px solid rgb(255 255 255 / .4); padding-top: 16px; }
+.places div { border-top: 1px solid rgb(12 37 54 / .3); padding-top: 16px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 48px 0 0; }
 
 .prose > * { max-width: 40em; }
@@ -165,6 +177,8 @@ footer p { margin: 0 0 .4em; }
 .choice label { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
 .choice label > span > span { display: block; color: var(--soft); }
 .choice input[type=checkbox] { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--sea); }
+#extra-list h3 { margin: 26px 0 10px; font-size: 1.35rem; }
+#extra-list h3:first-child { margin-top: 0; }
 #extra-list .choice { grid-template-columns: 1fr auto; }
 .when { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 12px 0 0 38px; }
 .when .label { display: block; margin-bottom: 6px; }
@@ -182,7 +196,7 @@ footer p { margin: 0 0 .4em; }
 #summary h2 { font-size: 1.45rem; }
 #summary .button { width: 100%; margin-top: 16px; }
 #summary p:last-child { margin: 0; }
-.bill div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid rgb(18 41 45 / .25); }
+.bill div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid rgb(12 37 54 / .25); }
 .bill dt { font: inherit; }
 .bill dd { flex: none; font-variant-numeric: tabular-nums; text-align: right; }
 .bill .total { border-top: 2px solid var(--ink); font-weight: 700; font-size: 1.25rem; }
@@ -218,9 +232,11 @@ footer p { margin: 0 0 .4em; }
   .top nav { display: none; }
   .lang { margin-left: auto; }
   .top { gap: 8px 18px; }
-  .rooms, .included, .feature { grid-template-columns: minmax(0, 1fr); }
-  .room .photo, .feature .photo { height: 66vw; }
-  .feature > div { padding: 22px 0 0; }
+  .rooms, .included, .class { grid-template-columns: minmax(0, 1fr); }
+  .room .photo { height: 66vw; }
+  .class .photo { min-height: 72vw; }
+  .class > div { padding-left: var(--gutter); }
+  .table.three { grid-template-columns: minmax(0, 1fr); }
   .house { min-height: 90vw; }
   .sights { grid-template-columns: 1fr 1fr; }
   .sights article:first-child { grid-column: 1 / -1; }
@@ -241,6 +257,7 @@ footer p { margin: 0 0 .4em; }
 }
 @media (max-width: 600px) {
   .top .button { display: none; }
+  .class dl { grid-template-columns: 1fr; }
   .table, .fields, footer, .sights, .places { grid-template-columns: minmax(0, 1fr); }
   .sights img { height: 62vw; }
   .words { padding-top: 92px; }

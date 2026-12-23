@@ -23,7 +23,7 @@ For the owner's page at `/admin`, copy `.env.example` to `.env` and set `ADMIN_P
 
 | What | Where |
 | --- | --- |
-| Prices, extras, masterclass dates, address, CIN/IUN, check-in times | `src/config.js` |
+| Prices, extras, rentals, masterclass dates, address, CIN/IUN, check-in times | `src/config.js` |
 | Email, phone, mail account, passwords | `.env` |
 | Texts | `src/i18n/en.js` and `src/i18n/it.js` |
 | Photos | `public/photos` |
@@ -36,7 +36,7 @@ At start, the server prints the settings that are still empty.
 
 Put the files in `public/photos` with these names (`.jpg`, `.png`, `.webp` or `.avif`). Each one replaces the example photo from `public/examples`. Don't go live with example photos of the rooms: guests must see the real ones.
 
-`premium` · `standard` · `terrace` · `kitchen` · `breakfast` · `barbecue` · `masterclass`
+`premium` · `standard` · `terrace` · `kitchen` · `breakfast` · `barbecue` · `masterclass` · `car` · `sup` · `kite`
 
 For more photos of the same thing add a number: `premium.jpg`, `premium-2.jpg`, `premium-3.jpg`. Resize them to about 1600 px wide first, or pages will load slowly on phones.
 
@@ -46,7 +46,8 @@ For more photos of the same thing add a number: `premium.jpg`, `premium-2.jpg`, 
 - The database holds one row per room per night and refuses a second one, so a room can't be booked twice.
 - Guests pick a room type; the system assigns one of the two standard rooms.
 - The server recalculates every price. Extras with `price: null` are shown as "to be confirmed" and left out of the total.
-- A cancelled booking frees its nights. The guest isn't emailed about it.
+- Rentals (car, SUP, kitesurf) are blocked per day. Set how many you own with `units` in `src/config.js`.
+- A cancelled booking frees its nights and rentals. The guest isn't emailed about it.
 
 ## Put it online
 

@@ -1,4 +1,4 @@
-import { extras, roomTypes, site } from '../config.js';
+import { extras, rentals, roomTypes, site } from '../config.js';
 import { recurring, addDays, today } from '../dates.js';
 import { dictionaries, formatters } from '../i18n/index.js';
 import { html, json } from '../html.js';
@@ -26,6 +26,9 @@ export function homePage(lang) {
       <p>${text}</p>
       <a class="button" href="/${lang}/book?room=${type}">${h.chooseRoom}</a>
     </article>`;
+
+  const extra = (name, text) => html`<article>${picture(name)}
+    <div class="line"><h3>${t.extras[name]}</h3>${price(extras[name].price, t.book.units[name])}</div><p>${text}</p></article>`;
 
   const now = today(site.timezone);
   const classes = recurring(extras.masterclass, addDays(now, 1), addDays(now, 90)).slice(0, 3);
@@ -58,33 +61,43 @@ export function homePage(lang) {
     </div>
   </section>
 
-  <section class="band" id="extras">
-    <h2>${h.extrasTitle}</h2>
-    <p class="lead">${h.extrasIntro}</p>
-    <div class="table">
-      <article class="feature">
-        ${picture('masterclass')}
-        <div>
-          <h3>${t.extras.masterclass}</h3>
-          <p>${h.masterclassText}</p>
-          ${price(extras.masterclass.price, h.perPerson)}
-          ${classes.length > 0 && html`<p class="label">${h.nextDates}</p>
-          <ul class="dates">${classes.map((d) => html`<li>${f.dayMonth(d)}</li>`)}</ul>`}
-        </div>
-      </article>
-      <article>${picture('breakfast')}<h3>${t.extras.breakfast}</h3><p>${h.breakfastText}</p>${price(extras.breakfast.price, h.perPerson)}</article>
-      <article>${picture('barbecue')}<h3>${t.extras.barbecue}</h3><p>${h.barbecueText}</p>${price(extras.barbecue.price, h.perPerson)}</article>
+  <section class="class" id="extras">
+    ${picture('masterclass')}
+    <div>
+      <h2>${h.classTitle}</h2>
+      <p class="lead">${h.classText}</p>
+      <ol>${h.classSteps.map((step) => html`<li>${step}</li>`)}</ol>
+      <dl>
+        <div><dt>${h.classFacts.length[0]}</dt><dd>${h.classFacts.length[1]}</dd></div>
+        <div><dt>${f.money(extras.masterclass.price)}</dt><dd>${h.classFacts.price}</dd></div>
+        <div><dt>${h.classFacts.every[0]}</dt><dd>${h.classFacts.every[1]}</dd></div>
+      </dl>
+      ${classes.length > 0 && html`<p class="label">${h.nextDates}</p>
+      <ul class="dates">${classes.map((d) => html`<li>${f.dayMonth(d)}</li>`)}</ul>`}
+      <a class="button light" href="/${lang}/book">${h.chooseRoom}</a>
     </div>
   </section>
 
-  <section class="band sea" id="area">
+  <section class="band">
+    <h2>${h.extrasTitle}</h2>
+    <p class="lead">${h.extrasIntro}</p>
+    <div class="table">${extra('breakfast', h.breakfastText)}${extra('barbecue', h.barbecueText)}</div>
+  </section>
+
+  <section class="band tint" id="area">
     <h2>${h.areaTitle}</h2>
     <p class="lead">${h.areaIntro}</p>
     <div class="sights">${Object.entries(h.sights).map(([file, [name, text, alt]]) => html`
       <article><img src="/img/${file}.webp" alt="${alt}" loading="lazy"><h3>${name}</h3><p>${text}</p></article>`)}</div>
     <dl class="places">${h.places.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
-    <p class="actions"><a class="button light" href="/${lang}/book">${h.cta}</a>
+    <p class="actions"><a class="button" href="/${lang}/book">${h.cta}</a>
       <a href="https://www.openstreetmap.org/search?query=San%20Giovanni%20Suergiu" rel="noopener">${h.mapLink}</a></p>
+  </section>
+
+  <section class="band" id="rent">
+    <h2>${h.rentTitle}</h2>
+    <p class="lead">${h.rentIntro}</p>
+    <div class="table three">${rentals.map((item) => extra(item, h.rentTexts[item]))}</div>
   </section>`;
 
   const head = html`<script type="application/ld+json">${json({
