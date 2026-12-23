@@ -18,8 +18,8 @@ export function adminPage(list, message) {
   return html`<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Prenotazioni | Da Luana</title>
-<link rel="icon" href="/img/sun.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/site.css"></head>
-<body><header class="top"><a class="brand" href="/it"><img src="/img/sun.svg" alt="" width="38" height="38">Da Luana</a></header>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/site.css"></head>
+<body><header class="top"><a class="brand" href="/it">Da Luana</a></header>
 <main class="band admin">
   <h1>Prenotazioni</h1>
   ${message && html`<p class="notice" role="status">${message}</p>`}

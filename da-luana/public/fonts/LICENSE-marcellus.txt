@@ -1,4 +1,4 @@
-Copyright 2016 The Sansita Project Authors (omnibus.type@gmail.com) Sansita-Italic.ttf: Copyright 2016 The Sansita Project Authors (omnibus.type@gmail.com) Sansita-Bold.ttf: Copyright 2016 The Sansita Project Authors (omnibus.type@gmail.com) Sansita-BoldItalic.ttf: Copyright 2016 The Sansita Project Authors (omnibus.type@gmail.com) Sansita-ExtraBold.ttf: Copyright 2016 The Sansita Project Authors (omnibus.type@gmail.com) Sansita-ExtraBoldItalic.ttf: Copyright 2016 The Sansita Project Authors (omnibus.type@gmail.com) Sansita-Black.ttf: Copyright 2016 The Sansita Project Authors (omnibus.type@gmail.com) Sansita-BlackItalic.ttf: Copyright 2016 The Sansita Project Authors (omnibus.type@gmail.com)
+Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI) (astigma@astigmatic.com), with Reserved Font Name "Marcellus"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

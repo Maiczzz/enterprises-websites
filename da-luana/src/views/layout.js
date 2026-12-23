@@ -6,7 +6,7 @@ export const contactLinks = () => html`
   ${site.email && html`<a href="mailto:${site.email}">${site.email}</a>`}
   ${site.phone && html`<a href="tel:${site.phone.replace(/[^\d+]/g, '')}">${site.phone}</a>`}`;
 
-export function layout({ lang, path, title, description, body, head, status }) {
+export function layout({ lang, path, title, description, body, head, status, overlay }) {
   const t = dictionaries[lang], other = lang === 'en' ? 'it' : 'en';
   return html`<!doctype html>
 <html lang="${lang}">
@@ -15,21 +15,21 @@ export function layout({ lang, path, title, description, body, head, status }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   ${description && html`<meta name="description" content="${description}">`}
-  <meta name="theme-color" content="#f8c3b2">
+  <meta name="theme-color" content="#0a5a78">
   ${!status && html`
   <link rel="canonical" href="${site.url}/${lang}${path}">
   <link rel="alternate" hreflang="en" href="${site.url}/en${path}">
   <link rel="alternate" hreflang="it" href="${site.url}/it${path}">
   <link rel="alternate" hreflang="x-default" href="${site.url}/en${path}">`}
-  <link rel="icon" href="/img/sun.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/sansita-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   ${head}
 </head>
 <body>
   <a class="skip" href="#main">${t.skip}</a>
-  <header class="top">
-    <a class="brand" href="/${lang}"><img src="/img/sun.svg" alt="" width="38" height="38">Da Luana</a>
+  <header class="top${overlay ? ' over' : ''}">
+    <a class="brand" href="/${lang}">Da Luana</a>
     <nav>
       <a href="/${lang}#rooms">${t.nav.rooms}</a>
       <a href="/${lang}#extras">${t.nav.extras}</a>
@@ -50,6 +50,7 @@ export function layout({ lang, path, title, description, body, head, status }) {
     </div>
     <div>
       <p><a href="/${lang}/privacy">${t.footer.privacy}</a></p>
+      <p><a href="/${lang}/credits">${t.footer.credits}</a></p>
       ${site.cin && html`<p>CIN ${site.cin}</p>`}
       ${site.iun && html`<p>IUN ${site.iun}</p>`}
     </div>

@@ -1,6 +1,7 @@
 import { site } from '../config.js';
 import { dictionaries, fill } from '../i18n/index.js';
 import { html } from '../html.js';
+import { areaCredits, exampleSources, photosOf } from '../photos.js';
 import { layout } from './layout.js';
 
 export function privacyPage(lang) {
@@ -13,6 +14,19 @@ export function privacyPage(lang) {
     lang, path: '/privacy', title: `${p.title} | Da Luana`,
     body: html`<article class="band prose"><h1>${p.title}</h1>
       ${p.sections.map(([title, text]) => html`<h2>${title}</h2><p>${fill(text, values)}</p>`)}</article>`,
+  });
+}
+
+export function creditsPage(lang) {
+  const { credits: c, photos } = dictionaries[lang];
+  const examples = Object.entries(exampleSources).filter(([name]) => !photosOf(name).length);
+  return layout({
+    lang, path: '/credits', title: `${c.title} | Da Luana`,
+    body: html`<article class="band prose"><h1>${c.title}</h1>
+      <h2>${c.area}</h2><p>${c.areaText}</p>
+      <ul>${areaCredits.map((p) => html`<li><a href="${p.source}">${p.title}</a> ${c.by} ${p.by}, <a href="${p.licenseUrl}">${p.license}</a></li>`)}</ul>
+      ${examples.length > 0 && html`<h2>${c.examples}</h2><p>${c.examplesText}</p>
+      <ul>${examples.map(([name, url]) => html`<li><a href="${url}">${photos[name]}</a></li>`)}</ul>`}</article>`,
   });
 }
 

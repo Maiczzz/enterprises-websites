@@ -3,7 +3,7 @@ export default {
   otherLang: 'English',
   skip: 'Vai al contenuto',
   nav: { rooms: 'Camere', extras: 'Colazione ed esperienze', area: 'La zona', book: 'Prenota' },
-  footer: { contact: 'Contatti', privacy: 'Privacy', soon: 'Contatti in arrivo.' },
+  footer: { contact: 'Contatti', privacy: 'Privacy', credits: 'Crediti fotografici', soon: 'Contatti in arrivo.' },
 
   home: {
     title: 'Da Luana, B&B a San Giovanni Suergiu, Sardegna sud-occidentale',
@@ -11,7 +11,8 @@ export default {
     headline: 'Tre camere vicino alle lagune del sud Sardegna',
     intro: 'Da Luana è il B&B della nostra famiglia a San Giovanni Suergiu, con una terrazza da condividere e i fenicotteri come vicini di casa.',
     cta: 'Vedi le date libere',
-    heroAlt: 'Disegno a tessitura con fenicotteri nella laguna al tramonto e un nuraghe sullo sfondo',
+    heroAlt: 'Sabbia bianca e mare turchese a Porto Pino',
+    heroPlace: 'Spiaggia di Porto Pino',
 
     roomsTitle: 'La tua camera',
     roomsIntro: 'Ogni camera ha un letto king size e un bagno tutto per te.',
@@ -40,17 +41,19 @@ export default {
 
     areaTitle: 'Intorno a San Giovanni Suergiu',
     areaIntro: 'Siamo nel Sulcis, l’angolo sud-ovest dell’isola, tra la città mineraria di Carbonia e l’isola di Sant’Antioco.',
+    sights: {
+      dunes: ['Porto Pino', 'Dune bianche e acqua limpida e bassa, più a sud lungo la costa.', 'Le dune di Porto Pino'],
+      flamingos: ['Le lagune', 'Fenicotteri e aironi si nutrono nell’acqua bassa lungo questa costa.', 'Due fenicotteri prendono il volo da una laguna a Porto Pino'],
+      tratalias: ['Tratalias', 'Il borgo antico qui vicino, con la chiesa romanica di Santa Maria di Monserrato.', 'Il borgo antico di Tratalias e la sua chiesa'],
+    },
     places: [
-      ['Le lagune', 'Fenicotteri e aironi si nutrono nell’acqua bassa tra Porto Botte e Sant’Antioco.'],
       ['Punta Trettu e Porto Botte', 'Le spiagge più vicine: basse, selvagge e aperte al vento.'],
       ['Sant’Antioco', 'Un’isola che si raggiunge in auto, lungo una striscia di terra.'],
-      ['Porto Pino', 'Acqua limpida e bassa, più a sud lungo la costa.'],
       ['Carbonia', 'A circa 4 km, la città nata intorno alla sua miniera di carbone.'],
     ],
     mapLink: 'Apri San Giovanni Suergiu sulla mappa',
 
-    photoSoon: 'Foto in arrivo',
-    photosTitle: 'La casa',
+    example: 'Foto di esempio',
   },
 
   photos: {
@@ -162,6 +165,14 @@ export default {
       ['I tuoi diritti', 'Puoi chiederci di vedere, correggere o cancellare i tuoi dati, oppure opporti al loro uso, contattandoci. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.'],
       ['Cookie', 'Questo sito non usa cookie di tracciamento o pubblicitari. Mentre prenoti, le tue scelte restano nel tuo browser finché non chiudi la scheda.'],
     ],
+  },
+  credits: {
+    title: 'Crediti fotografici',
+    area: 'Foto della zona',
+    areaText: 'Ridimensionate per questo sito. Ogni foto mantiene la licenza indicata.',
+    examples: 'Foto di esempio',
+    examplesText: 'Sono provvisorie, finché non aggiungiamo le foto delle nostre camere e della nostra tavola. Non mostrano Da Luana. Vengono tutte da Unsplash.',
+    by: 'di',
   },
   notFound: { title: 'Pagina non trovata', text: 'Questa pagina non esiste.', link: 'Vai alla pagina iniziale' },
 };

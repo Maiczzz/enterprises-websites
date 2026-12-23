@@ -8,11 +8,11 @@ import { layout } from './layout.js';
 export function homePage(lang) {
   const t = dictionaries[lang], h = t.home, f = formatters(lang);
 
-  // Real photos if they exist, otherwise a woven rug holds the space.
-  const picture = (name, rug = name) => {
+  // The owner's photos if they exist, otherwise a stock photo marked as an example.
+  const picture = (name) => {
     const photos = photosOf(name);
-    if (!photos.length) return html`<figure class="photo soon"><img src="/img/rug-${rug}.svg" alt="" width="720" height="540" loading="lazy">
-      <figcaption>${t.photos[name]}: ${h.photoSoon.toLowerCase()}</figcaption></figure>`;
+    if (!photos.length) return html`<figure class="photo"><img src="/examples/${name}.webp" alt="" loading="lazy">
+      <figcaption>${h.example}</figcaption></figure>`;
     return html`<figure class="photo${photos.length > 1 ? ' strip' : ''}"${photos.length > 1 ? html` tabindex="0" role="group" aria-label="${t.photos[name]}"` : ''}>
       ${photos.map((src) => html`<img src="${src}" alt="${t.photos[name]}" loading="lazy">`)}</figure>`;
   };
@@ -32,14 +32,15 @@ export function homePage(lang) {
 
   const body = html`
   <section class="hero">
+    <img src="/img/porto-pino-2400.webp" srcset="/img/porto-pino-1200.webp 1200w, /img/porto-pino-2400.webp 2400w" sizes="max(100vw, 160vh)"
+      alt="${h.heroAlt}" width="2400" height="1387" fetchpriority="high">
     <div class="words">
       <h1>${h.headline}</h1>
       <p>${h.intro}</p>
-      <a class="button" href="/${lang}/book">${h.cta}</a>
+      <a class="button light" href="/${lang}/book">${h.cta}</a>
     </div>
-    <img src="/img/hero.svg" alt="${h.heroAlt}" width="2000" height="780" fetchpriority="high">
+    <p class="place">${h.heroPlace}</p>
   </section>
-  <div class="fringe"></div>
 
   <section class="band" id="rooms">
     <h2>${h.roomsTitle}</h2>
@@ -47,7 +48,7 @@ export function homePage(lang) {
     <div class="rooms">${room('premium', h.premiumText)}${room('standard', h.standardText)}</div>
   </section>
 
-  <section class="band teal">
+  <section class="band tint">
     <div class="included">
       <div>
         <h2>${h.includedTitle}</h2>
@@ -62,7 +63,7 @@ export function homePage(lang) {
     <p class="lead">${h.extrasIntro}</p>
     <div class="table">
       <article class="feature">
-        ${picture('masterclass', 'dough')}
+        ${picture('masterclass')}
         <div>
           <h3>${t.extras.masterclass}</h3>
           <p>${h.masterclassText}</p>
@@ -71,21 +72,19 @@ export function homePage(lang) {
           <ul class="dates">${classes.map((d) => html`<li>${f.dayMonth(d)}</li>`)}</ul>`}
         </div>
       </article>
-      <article>${picture('breakfast', 'kitchen')}<h3>${t.extras.breakfast}</h3><p>${h.breakfastText}</p>${price(extras.breakfast.price, h.perPerson)}</article>
-      <article>${picture('barbecue', 'table')}<h3>${t.extras.barbecue}</h3><p>${h.barbecueText}</p>${price(extras.barbecue.price, h.perPerson)}</article>
+      <article>${picture('breakfast')}<h3>${t.extras.breakfast}</h3><p>${h.breakfastText}</p>${price(extras.breakfast.price, h.perPerson)}</article>
+      <article>${picture('barbecue')}<h3>${t.extras.barbecue}</h3><p>${h.barbecueText}</p>${price(extras.barbecue.price, h.perPerson)}</article>
     </div>
   </section>
 
-  <section class="band pink" id="area">
-    <div class="area">
-      <div>
-        <h2>${h.areaTitle}</h2>
-        <p class="lead">${h.areaIntro}</p>
-        <p><a href="https://www.openstreetmap.org/search?query=San%20Giovanni%20Suergiu" rel="noopener">${h.mapLink}</a></p>
-        <a class="button" href="/${lang}/book">${h.cta}</a>
-      </div>
-      <dl>${h.places.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
-    </div>
+  <section class="band sea" id="area">
+    <h2>${h.areaTitle}</h2>
+    <p class="lead">${h.areaIntro}</p>
+    <div class="sights">${Object.entries(h.sights).map(([file, [name, text, alt]]) => html`
+      <article><img src="/img/${file}.webp" alt="${alt}" loading="lazy"><h3>${name}</h3><p>${text}</p></article>`)}</div>
+    <dl class="places">${h.places.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
+    <p class="actions"><a class="button light" href="/${lang}/book">${h.cta}</a>
+      <a href="https://www.openstreetmap.org/search?query=San%20Giovanni%20Suergiu" rel="noopener">${h.mapLink}</a></p>
   </section>`;
 
   const head = html`<script type="application/ld+json">${json({
@@ -94,5 +93,5 @@ export function homePage(lang) {
     telephone: site.phone ?? undefined, email: site.email ?? undefined,
     address: { '@type': 'PostalAddress', streetAddress: site.address ?? undefined, addressLocality: site.town, addressRegion: 'Sardegna', addressCountry: 'IT' },
   })}</script>`;
-  return layout({ lang, path: '', title: h.title, description: h.description, body, head });
+  return layout({ lang, path: '', title: h.title, description: h.description, body, head, overlay: true });
 }

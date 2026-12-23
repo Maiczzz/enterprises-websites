@@ -34,16 +34,16 @@ function layout({ lang, heading, intro, rows, closing }) {
   const text = [heading, ...intro, '', ...rows.map(([k, lines]) => `${k}: ${lines.join('\n  ')}`), '', ...closing].join('\n');
   const body = html`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
-<body style="margin:0;padding:24px 12px;background:#f8c3b2;font:16px/1.5 Helvetica,Arial,sans-serif;color:#12292d">
+<body style="margin:0;padding:24px 12px;background:#e4f1f2;font:16px/1.5 Helvetica,Arial,sans-serif;color:#0c2a3a">
 <table role="presentation" width="100%" style="max-width:560px;margin:0 auto;background:#fff;border-collapse:collapse">
-<tr><td style="background:#c4262e;color:#fff;padding:20px 28px;font-size:24px;font-weight:bold">Da Luana</td></tr>
+<tr><td style="background:#0a5a78;color:#fff;padding:20px 28px;font-size:24px;font-weight:bold">Da Luana</td></tr>
 <tr><td style="padding:28px">
 <p style="margin:0 0 8px;font-size:20px;font-weight:bold">${heading}</p>
 ${intro.map((p) => html`<p style="margin:0 0 16px">${p}</p>`)}
 <table role="presentation" width="100%" style="border-collapse:collapse;margin:8px 0 20px">
 ${rows.map(([k, lines]) => html`<tr>
-<td style="padding:10px 12px 10px 0;border-top:1px solid #e3d8d3;vertical-align:top;color:#4d6266;width:34%">${k}</td>
-<td style="padding:10px 0;border-top:1px solid #e3d8d3;vertical-align:top">${lines.map((l, i) => html`${i ? html`<br>` : ''}${l}`)}</td></tr>`)}
+<td style="padding:10px 12px 10px 0;border-top:1px solid #cdd9de;vertical-align:top;color:#4d626d;width:34%">${k}</td>
+<td style="padding:10px 0;border-top:1px solid #cdd9de;vertical-align:top">${lines.map((l, i) => html`${i ? html`<br>` : ''}${l}`)}</td></tr>`)}
 </table>
 ${closing.map((p) => html`<p style="margin:0 0 16px;white-space:pre-line">${p}</p>`)}
 </td></tr></table></body></html>`;

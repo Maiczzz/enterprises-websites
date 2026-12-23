@@ -25,7 +25,7 @@ const stay = (over) => ({
 });
 
 test('pages exist in both languages', async () => {
-  for (const path of ['/en', '/it', '/en/book', '/it/book', '/en/privacy', '/it/privacy']) {
+  for (const path of ['/en', '/it', '/en/book', '/it/book', '/en/privacy', '/it/privacy', '/en/credits', '/it/credits']) {
     const r = await fetch(base + path);
     assert.equal(r.status, 200, path);
     assert.match(await r.text(), new RegExp(`<html lang="${path.slice(1, 3)}">`));

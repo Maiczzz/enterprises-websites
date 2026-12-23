@@ -28,13 +28,13 @@ For the owner's page at `/admin`, copy `.env.example` to `.env` and set `ADMIN_P
 | Texts | `src/i18n/en.js` and `src/i18n/it.js` |
 | Photos | `public/photos` |
 | Colours and layout | `public/css/site.css` |
-| Woven artwork | `scripts/weave.js`, then `npm run weave` |
+| Photo credits | `src/photos.js`, shown at `/en/credits` |
 
 At start, the server prints the settings that are still empty.
 
 ### Photos
 
-Put the files in `public/photos` with these names (`.jpg`, `.png`, `.webp` or `.avif`). Each one replaces its woven placeholder.
+Put the files in `public/photos` with these names (`.jpg`, `.png`, `.webp` or `.avif`). Each one replaces the example photo from `public/examples`. Don't go live with example photos of the rooms: guests must see the real ones.
 
 `premium` · `standard` · `terrace` · `kitchen` · `breakfast` · `barbecue` · `masterclass`
 

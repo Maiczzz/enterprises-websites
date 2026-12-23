@@ -7,7 +7,7 @@ import { addDays, today } from './dates.js';
 import { adminPage } from './views/admin.js';
 import { bookPage } from './views/book.js';
 import { homePage } from './views/home.js';
-import { notFoundPage, privacyPage } from './views/simple.js';
+import { creditsPage, notFoundPage, privacyPage } from './views/simple.js';
 
 const HOUR = 3_600_000;
 
@@ -45,6 +45,7 @@ export function createApp({ store, mailer, adminPassword, trustProxy = false }) 
     app.get(`/${lang}`, (req, res) => res.send(homePage(lang)));
     app.get(`/${lang}/book`, (req, res) => res.set('Cache-Control', 'no-cache').send(bookPage(lang)));
     app.get(`/${lang}/privacy`, (req, res) => res.send(privacyPage(lang)));
+    app.get(`/${lang}/credits`, (req, res) => res.send(creditsPage(lang)));
   }
   app.get('/robots.txt', (req, res) => res.type('text').send('User-agent: *\nDisallow: /admin\nDisallow: /api\n'));
 

@@ -3,7 +3,7 @@ export default {
   otherLang: 'Italiano',
   skip: 'Skip to content',
   nav: { rooms: 'Rooms', extras: 'Breakfast & experiences', area: 'The area', book: 'Book a room' },
-  footer: { contact: 'Contact', privacy: 'Privacy', soon: 'Contact details coming soon.' },
+  footer: { contact: 'Contact', privacy: 'Privacy', credits: 'Photo credits', soon: 'Contact details coming soon.' },
 
   home: {
     title: 'Da Luana, B&B in San Giovanni Suergiu, south-west Sardinia',
@@ -11,7 +11,8 @@ export default {
     headline: 'Three rooms by the lagoons of southern Sardinia',
     intro: '“Da Luana” means “at Luana’s place”. It’s our family B&B in San Giovanni Suergiu, with a terrace to share and flamingos for neighbours.',
     cta: 'See free dates',
-    heroAlt: 'Woven picture of flamingos in a lagoon at sunset, with a nuraghe, the ancient stone tower of Sardinia, behind them',
+    heroAlt: 'White sand and turquoise sea at Porto Pino',
+    heroPlace: 'Porto Pino beach',
 
     roomsTitle: 'Your room',
     roomsIntro: 'Every room has a king-size bed and a bathroom that is only yours.',
@@ -40,17 +41,19 @@ export default {
 
     areaTitle: 'Around San Giovanni Suergiu',
     areaIntro: 'We’re in the Sulcis, the south-west corner of the island, between the old mining town of Carbonia and the island of Sant’Antioco.',
+    sights: {
+      dunes: ['Porto Pino', 'White dunes and clear, shallow water, further down the coast.', 'Sand dunes at Porto Pino'],
+      flamingos: ['The lagoons', 'Flamingos and herons feed in the shallow water along this coast.', 'Two flamingos taking off from a lagoon at Porto Pino'],
+      tratalias: ['Tratalias', 'The old village next door, with its Romanesque church of Santa Maria di Monserrato.', 'The old village of Tratalias and its church'],
+    },
     places: [
-      ['The lagoons', 'Flamingos and herons feed in the shallow water between Porto Botte and Sant’Antioco.'],
       ['Punta Trettu and Porto Botte', 'Our nearest beaches: low, wild and open to the wind.'],
       ['Sant’Antioco', 'An island you reach by road, across a strip of land.'],
-      ['Porto Pino', 'Clear, shallow water, further down the coast.'],
       ['Carbonia', 'About 4 km away, the town built around its coal mine.'],
     ],
     mapLink: 'Open San Giovanni Suergiu on the map',
 
-    photoSoon: 'Photo coming soon',
-    photosTitle: 'The house',
+    example: 'Example photo',
   },
 
   photos: {
@@ -162,6 +165,14 @@ export default {
       ['Your rights', 'You can ask to see, correct or delete your information, or object to its use, by contacting us. You can also complain to the Italian data protection authority (Garante per la protezione dei dati personali).'],
       ['Cookies', 'This website uses no tracking or advertising cookies. While you book, your choices are kept in your own browser until you close the tab.'],
     ],
+  },
+  credits: {
+    title: 'Photo credits',
+    area: 'Photos of the area',
+    areaText: 'Resized for this website. Each photo keeps the licence shown.',
+    examples: 'Example photos',
+    examplesText: 'These stand in until we add photos of our own rooms and table. They don’t show Da Luana. All come from Unsplash.',
+    by: 'by',
   },
   notFound: { title: 'Page not found', text: 'This page doesn’t exist.', link: 'Go to the home page' },
 };
