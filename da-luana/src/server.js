@@ -25,7 +25,7 @@ const app = createApp({ store, mailer, adminPassword: env.ADMIN_PASSWORD, trustP
 const port = Number(env.PORT || 3000);
 const server = app.listen(port, (error) => {
   if (error) throw error;
-  console.log(`Da Luana is running at http://localhost:${port}`);
+  console.log(`B&B Da Luana is running at http://localhost:${port}`);
   if (!mailer.live) console.log(`Test mode: emails are saved in ${join(dataDir, 'outbox')} instead of being sent.`);
   if (!env.ADMIN_PASSWORD) console.log('Set ADMIN_PASSWORD to open the owner page at /admin.');
   const todo = missingSettings();

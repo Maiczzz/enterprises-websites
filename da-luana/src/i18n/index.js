@@ -1,7 +1,9 @@
 import en from './en.js';
+import fr from './fr.js';
 import it from './it.js';
 
-export const dictionaries = { en, it };
+export const dictionaries = { en, it, fr };
+export const languages = Object.keys(dictionaries);
 
 /** Fills {placeholders}. */
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
@@ -25,6 +27,6 @@ export function formatters(lang) {
     /** What was chosen for one extra, e.g. "2 people, Sat 23 January" or "3 days from Thu 21 January". */
     extra: (x) => (x.days
       ? `${x.quantity > 1 ? `${x.quantity} × ` : ''}${fill(book.daysFrom, { days: count('days', x.days), date: dayMonth(x.from) })}`
-      : [count('people', x.people), x.date && dayMonth(x.date)].filter(Boolean).join(', ')),
+      : [count('people', x.people), x.date && dayMonth(x.date), x.time].filter(Boolean).join(', ')),
   };
 }

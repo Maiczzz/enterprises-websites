@@ -1,7 +1,8 @@
 import { randomInt } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { extraAmount } from '../public/js/price.js';
-import { extras as extraConfig, rentals, rooms, roomTypes, rules, site } from './config.js';
+import { extras as extraConfig, rentals, roomById, rooms, roomTypes, rules, site } from './config.js';
+import { languages } from './i18n/index.js';
 import { addDays, daysBetween, isDate, nightsOf, recurring, today } from './dates.js';
 
 /** A problem the guest can fix. `code` is translated in the browser. */
@@ -28,14 +29,11 @@ export function prepare(input, now = today(site.timezone)) {
   check(nights >= 1 && nights <= rules.maxNights, 'dates');
   check(checkIn >= addDays(now, rules.minNoticeDays) && checkOut <= addDays(now, rules.horizonDays), 'dates');
 
-  const wanted = {};
-  let beds = 0;
-  for (const [type, { sleeps }] of Object.entries(roomTypes)) {
-    wanted[type] = input.rooms?.[type] ?? 0;
-    check(wholeNumber(wanted[type], 0, rooms.filter((r) => r.type === type).length), 'rooms');
-    beds += wanted[type] * sleeps;
-  }
-  check(beds > 0, 'rooms');
+  const chosen = input.rooms;
+  check(Array.isArray(chosen) && chosen.length > 0 && new Set(chosen).size === chosen.length, 'rooms');
+  check(chosen.every((id) => Object.hasOwn(roomById, id)), 'rooms');
+  const roomIds = rooms.map((r) => r.id).filter((id) => chosen.includes(id));
+  const beds = roomIds.reduce((sum, id) => sum + roomTypes[roomById[id].type].sleeps, 0);
   check(wholeNumber(guests, 1, beds), 'guests');
 
   const extras = {};
@@ -49,7 +47,7 @@ export function prepare(input, now = today(site.timezone)) {
   if (masterclass) {
     check(recurring(extraConfig.masterclass, checkIn, checkOut).includes(masterclass.date), 'extras');
     check(wholeNumber(masterclass.people, 1, guests), 'extras');
-    extras.masterclass = { date: masterclass.date, people: masterclass.people };
+    extras.masterclass = { date: masterclass.date, time: extraConfig.masterclass.start, people: masterclass.people };
   }
   for (const item of rentals) {
     const r = input.extras?.[item];
@@ -68,19 +66,19 @@ export function prepare(input, now = today(site.timezone)) {
   check(phone.replace(/\D/g, '').length >= 6, 'phone');
 
   return {
-    checkIn, checkOut, nights, guests, wanted, extras, name, email, phone,
+    checkIn, checkOut, nights, guests, roomIds, extras, name, email, phone,
     notes: text(input.notes, 1000),
-    lang: input.lang === 'it' ? 'it' : 'en',
+    lang: languages.includes(input.lang) ? input.lang : 'en',
     requestId: oneLine(input.requestId, 64) || null,
-    ...priceOf({ wanted, nights, extras }),
+    ...priceOf({ roomIds, nights, extras }),
   };
 }
 
 /** Total in cents, plus the extras whose price the owner has not set yet. */
-export function priceOf({ wanted, nights, extras }) {
+export function priceOf({ roomIds, nights, extras }) {
   let total = 0;
   const unpriced = [];
-  for (const [type, n] of Object.entries(wanted)) total += n * nights * roomTypes[type].price;
+  for (const id of roomIds) total += nights * roomTypes[roomById[id].type].price;
   for (const [name, x] of Object.entries(extras)) {
     const amount = extraAmount(extraConfig[name], x);
     if (amount === null) unpriced.push(name);
@@ -188,17 +186,13 @@ export function openStore(file) {
 
     /** Returns { booking, isNew }. Sending the same request twice returns the first booking. */
     book(input) {
-      const { wanted, requestId, name, checkIn, checkOut, ...details } = prepare(input);
+      const { roomIds, requestId, name, checkIn, checkOut, ...details } = prepare(input);
       return transaction(() => {
         const earlier = requestId && toBooking(q.byRequest.get(requestId));
         if (earlier) return { booking: earlier, isNew: false };
 
         const taken = takenNights(checkIn, checkOut);
-        const roomIds = Object.entries(wanted).flatMap(([type, n]) => {
-          const free = rooms.filter((r) => r.type === type && taken[r.id].length === 0);
-          if (free.length < n) throw new BookingError('taken', 409);
-          return free.slice(0, n).map((r) => r.id);
-        });
+        if (roomIds.some((id) => taken[id].length)) throw new BookingError('taken', 409);
         const rented = rentedOut(checkIn, checkOut);
         const rentalDays = rentals.filter((item) => details.extras[item]).flatMap((item) => {
           const { from, days, quantity } = details.extras[item];
@@ -207,7 +201,7 @@ export function openStore(file) {
         for (const { item, date, quantity } of rentalDays) {
           if ((rented[item][date] ?? 0) + quantity > extraConfig[item].units) throw new BookingError('rented', 409);
         }
-        const booking = insert({ status: 'confirmed', checkIn, checkOut, roomIds, name, requestId, details: { ...details, wanted } });
+        const booking = insert({ status: 'confirmed', checkIn, checkOut, roomIds, name, requestId, details });
         for (const { item, date, quantity } of rentalDays) q.addRental.run(booking.id, item, date, quantity);
         return { booking, isNew: true };
       });

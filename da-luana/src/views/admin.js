@@ -1,12 +1,12 @@
 // The owner's page, in Italian only.
-import { rooms, site } from '../config.js';
+import { roomById, rooms, site } from '../config.js';
 import { today } from '../dates.js';
 import { dictionaries, formatters } from '../i18n/index.js';
 import { html } from '../html.js';
 import { asset } from './layout.js';
 
 const f = formatters('it'), t = dictionaries.it;
-const roomName = (id) => ({ premium: 'Premium', 'standard-1': 'Standard 1', 'standard-2': 'Standard 2' })[id] ?? id;
+const roomName = (id) => (roomById[id] ? `${roomById[id].name} (${roomById[id].type})` : id);
 
 const cancelForm = (b, label, question) => html`
   <details class="confirm"><summary>${label}</summary>
@@ -18,9 +18,9 @@ export function adminPage(list, message) {
   const extra = ([name, x]) => html`<br>${t.extras[name]}: ${f.extra(x)}`;
   return html`<!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Prenotazioni | Da Luana</title>
+<meta name="robots" content="noindex"><title>Prenotazioni | ${site.name}</title>
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${asset('/css/site.css')}"></head>
-<body><header class="top"><a class="brand" href="/it">Da Luana</a></header>
+<body><header class="top"><a class="brand" href="/it">${site.name}</a></header>
 <main class="band admin">
   <h1>Prenotazioni</h1>
   ${message && html`<p class="notice" role="status">${message}</p>`}

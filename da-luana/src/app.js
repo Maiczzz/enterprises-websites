@@ -4,6 +4,7 @@ import express from 'express';
 import { BookingError } from './bookings.js';
 import { rules, site } from './config.js';
 import { addDays, today } from './dates.js';
+import { languages } from './i18n/index.js';
 import { adminPage } from './views/admin.js';
 import { bookPage } from './views/book.js';
 import { homePage } from './views/home.js';
@@ -46,8 +47,8 @@ export function createApp({ store, mailer, adminPassword, trustProxy = false }) 
   }));
 
   /* ---------- pages ---------- */
-  app.get('/', (req, res) => res.vary('Accept-Language').redirect(302, `/${req.acceptsLanguages('en', 'it') || 'en'}`));
-  for (const lang of ['en', 'it']) {
+  app.get('/', (req, res) => res.vary('Accept-Language').redirect(302, `/${req.acceptsLanguages(...languages) || 'en'}`));
+  for (const lang of languages) {
     app.get(`/${lang}`, (req, res) => res.send(homePage(lang)));
     app.get(`/${lang}/book`, (req, res) => res.send(bookPage(lang)));
     app.get(`/${lang}/privacy`, (req, res) => res.send(privacyPage(lang)));
@@ -70,9 +71,9 @@ export function createApp({ store, mailer, adminPassword, trustProxy = false }) 
     const { booking, isNew } = store.book(req.body);
     if (isNew) bookingLimit.count(req.ip);
     if (!announced.has(booking.code)) announced.set(booking.code, mailer.announce(booking));
-    const { code, name, email, checkIn, checkOut, nights, guests, wanted, extras, total, unpriced } = booking;
+    const { code, name, email, checkIn, checkOut, nights, guests, roomIds, extras, total, unpriced } = booking;
     res.status(isNew ? 201 : 200).json({
-      code, name, email, checkIn, checkOut, nights, guests, rooms: wanted, extras, total, unpriced,
+      code, name, email, checkIn, checkOut, nights, guests, rooms: roomIds, extras, total, unpriced,
       mail: await announced.get(code),
     });
   });
@@ -117,7 +118,10 @@ export function createApp({ store, mailer, adminPassword, trustProxy = false }) 
   app.use('/admin', admin);
 
   /* ---------- everything else ---------- */
-  app.use((req, res) => res.status(404).send(notFoundPage(req.path.startsWith('/it') ? 'it' : 'en')));
+  app.use((req, res) => {
+    const first = req.path.split('/')[1];
+    res.status(404).send(notFoundPage(languages.includes(first) ? first : 'en'));
+  });
   app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);
     const known = error instanceof BookingError;

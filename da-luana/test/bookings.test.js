@@ -7,7 +7,7 @@ import { addDays, recurring, today } from '../src/dates.js';
 
 const day = (n) => addDays(today(site.timezone), n);
 const request = (over = {}) => ({
-  checkIn: day(10), checkOut: day(13), guests: 2, rooms: { premium: 1 }, extras: {},
+  checkIn: day(10), checkOut: day(13), guests: 2, rooms: ['premium'], extras: {},
   name: 'Anna Test', email: 'anna@example.com', phone: '+39 333 0000000', lang: 'en', ...over,
 });
 const fails = (code) => (e) => e.code === code;
@@ -18,18 +18,18 @@ beforeEach(() => { store = openStore(':memory:'); });
 test('prices rooms per night and the masterclass per person', () => {
   const classDay = recurring(extras.masterclass, day(1), day(60))[0];
   const p = prepare(request({
-    checkIn: classDay, checkOut: addDays(classDay, 2), guests: 4, rooms: { premium: 1, standard: 1 },
+    checkIn: classDay, checkOut: addDays(classDay, 2), guests: 4, rooms: ['premium', 'standard-1'],
     extras: { masterclass: { date: classDay, people: 3 } },
   }));
   assert.equal(p.total, 2 * (9000 + 7000) + 3 * 7000);
 });
 
-test('prices breakfast per person per day, the cooked barbecue once, rentals per day', () => {
+test('prices breakfast per person per day, the cooked barbecue per person, rentals per day', () => {
   const p = prepare(request({ extras: {
     breakfast: true, barbecue: { date: day(10), people: 2 },
     car: { from: day(10), days: 4, quantity: 1 }, sup: { from: day(11), days: 1, quantity: 1 },
   } }));
-  assert.equal(p.total, 3 * 9000 + 2 * 3 * 1500 + 5000 + 4 * 3000 + 4000);
+  assert.equal(p.total, 3 * 9000 + 2 * 3 * 1500 + 2 * 5000 + 4 * 3000 + 4000);
 });
 
 test('an extra without a price gives null, not zero', () => {
@@ -39,7 +39,7 @@ test('an extra without a price gives null, not zero', () => {
 test('one car cannot be rented twice on the same day, and a refusal books nothing', () => {
   const car = (from, days) => ({ car: { from: day(from), days, quantity: 1 } });
   const { booking } = store.book(request({ extras: car(10, 2) }));
-  const second = (from, days) => () => store.book(request({ rooms: { standard: 1 }, extras: car(from, days) }));
+  const second = (from, days) => () => store.book(request({ rooms: ['standard-1'], extras: car(from, days) }));
   assert.throws(second(11, 2), fails('rented'));
   assert.deepEqual(store.takenNights(day(0), day(30))['standard-1'], []);
   assert.ok(second(12, 2)().isNew);
@@ -65,25 +65,24 @@ test('one guest can arrive the day another leaves', () => {
   assert.ok(store.book(request({ checkIn: day(9), checkOut: day(10) })).isNew);
 });
 
-test('there are exactly two standard rooms', () => {
-  const standard = request({ rooms: { standard: 1 } });
-  const ids = [store.book(standard), store.book(standard)].map((r) => r.booking.roomIds[0]);
-  assert.deepEqual(ids, ['standard-1', 'standard-2']);
-  assert.throws(() => store.book(standard), fails('taken'));
+test('each room is booked on its own', () => {
+  assert.deepEqual(store.book(request({ rooms: ['standard-2'] })).booking.roomIds, ['standard-2']);
+  assert.throws(() => store.book(request({ rooms: ['standard-2'] })), fails('taken'));
+  assert.ok(store.book(request({ rooms: ['standard-1'] })).isNew);
 });
 
 test('if one of several rooms is taken, nothing is booked', () => {
   store.book(request());
-  assert.throws(() => store.book(request({ rooms: { premium: 1, standard: 2 } })), fails('taken'));
+  assert.throws(() => store.book(request({ rooms: ['standard-1', 'premium'] })), fails('taken'));
   assert.deepEqual(store.takenNights(day(0), day(30))['standard-1'], []);
 });
 
 test('sending the same request twice makes one booking', () => {
-  const r = request({ rooms: { standard: 1 }, requestId: 'abc' });
+  const r = request({ rooms: ['standard-1'], requestId: 'abc' });
   const first = store.book(r), second = store.book(r);
   assert.equal(second.isNew, false);
   assert.equal(second.booking.code, first.booking.code);
-  assert.deepEqual(store.takenNights(day(0), day(30))['standard-2'], []);
+  assert.deepEqual(store.takenNights(day(0), day(30))['standard-1'].length, 3);
 });
 
 test('cancelling frees the nights', () => {
@@ -96,14 +95,14 @@ test('cancelling frees the nights', () => {
 test('the owner can block a room, but not over a booking', () => {
   store.block({ roomId: 'premium', checkIn: day(10), checkOut: day(12), note: 'phone' });
   assert.throws(() => store.book(request()), fails('taken'));
-  store.book(request({ rooms: { standard: 1 } }));
+  store.book(request({ rooms: ['standard-1'] }));
   assert.throws(() => store.block({ roomId: 'standard-1', checkIn: day(12), checkOut: day(20) }), fails('taken'));
 });
 
 test('rejects bad requests', () => {
   const bad = {
     dates: [{ checkIn: day(0) }, { checkIn: day(-3) }, { checkOut: day(10) }, { checkIn: '2027-02-30' }, { checkOut: day(400) }, { checkOut: day(39) }],
-    rooms: [{ rooms: {} }, { rooms: { premium: 2 } }, { rooms: { premium: -1, standard: 1 } }, { rooms: { premium: '1' } }],
+    rooms: [{ rooms: [] }, { rooms: { premium: 1 } }, { rooms: ['premium', 'premium'] }, { rooms: ['attic'] }, { rooms: ['constructor'] }],
     guests: [{ guests: 3 }, { guests: 0 }, { guests: 1.5 }],
     extras: [{ extras: { barbecue: { date: day(13), people: 2 } } }, { extras: { barbecue: { date: day(10), people: 5 } } },
       { extras: { masterclass: { date: 'x', people: 1 } } }],

@@ -6,6 +6,6 @@ const shape = (v, path = '') =>
   v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => shape(x, `${path}.${k}`))
     : [`${path} ${[...String(v).matchAll(/\{\w+\}/g)].map(String).sort()}`];
 
-test('English and Italian have the same texts and placeholders', () => {
-  assert.deepEqual(shape(dictionaries.it), shape(dictionaries.en));
+test('every language has the same texts and placeholders', () => {
+  for (const [lang, texts] of Object.entries(dictionaries)) assert.deepEqual(shape(texts), shape(dictionaries.en), lang);
 });
