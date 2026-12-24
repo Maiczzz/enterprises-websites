@@ -84,9 +84,9 @@ export function homePage(lang) {
     <div class="included">
       <div>
         <h2>${h.includedTitle}</h2>
-        <dl>${h.included.map(([k, v], i) => html`<div>${icon(['shower', 'sheets', 'kitchen', 'terrace', 'coffee', 'drinks'][i])}<dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
+        <dl>${h.included.map(([k, v], i) => html`<div>${icon(['shower', 'sheets', 'dryer', 'terrace', 'coffee', 'drinks', 'wifi', 'parking'][i])}<dt>${k}</dt><dd>${fill(v, { room: rooms.find((r) => r.type === 'premium').name })}</dd></div>`)}</dl>
       </div>
-      <div class="house">${photo('terrace')}${photo('kitchen')}</div>
+      <div class="house">${photo('terrace')}</div>
     </div>
   </section>
 
@@ -125,6 +125,9 @@ export function homePage(lang) {
     <h2>${h.rentTitle}</h2>
     <p class="lead">${h.rentIntro}</p>
     <div class="table three">${rentals.map((item) => extra(item, h.rentTexts[item]))}</div>
+    <article class="transfer">${icon('plane')}
+      <div><h3>${t.extras.transfer}</h3><p>${h.rentTexts.transfer}</p></div>
+      ${price(extras.transfer.price, t.book.units.transfer)}</article>
   </section>
 
   <div class="book-bar" id="book-bar"><strong>${from}</strong> <a class="button" href="/${lang}/book">${h.cta}</a></div>`;

@@ -20,7 +20,7 @@ export default {
     roomsTitle: 'Three rooms, three names',
     roomsIntro: 'Every room has a king-size bed and a bathroom that is only yours.',
     roomTexts: {
-      premium: 'Our best room, named after the god of the sea.',
+      premium: 'Our best room, named after the god of the sea. It’s the only one with use of the kitchen.',
       'standard-1': 'Named after the red coral of Sardinia’s seas.',
       'standard-2': 'Named after the north-west wind that clears the island’s sky.',
     },
@@ -34,12 +34,14 @@ export default {
 
     includedTitle: 'Included with every room',
     included: [
-      ['Private bathroom', 'One for each room, with its own hairdryer.'],
+      ['Private bathroom', 'One for each room, all yours.'],
       ['Clean, fresh sheets', 'On a king-size bed, ready when you arrive.'],
-      ['Shared kitchen', 'Cook with what you found at the market.'],
+      ['Hairdryer', 'In every bathroom.'],
       ['Terrazza Martini', 'Our terrace, shared by all guests, for slow mornings and long evenings.'],
       ['Coffee machine', 'With coffee pads, whenever you want one.'],
       ['Welcome aperitivo', 'On your first day: one drink of your choice and a tagliere.'],
+      ['Wi-Fi', 'For all guests.'],
+      ['Parking', 'Private for {room}, on the street for the other two rooms.'],
     ],
 
     extrasTitle: 'Breakfast and barbecue',
@@ -61,6 +63,7 @@ export default {
       car: 'Reach the beaches and villages further along the coast in your own time.',
       sup: 'For calm mornings, when the sea is flat.',
       kite: 'For windy days, with the shallow water of Punta Trettu close by.',
+      transfer: 'We pick you up at Cagliari airport and take you back there when you leave. The price covers your whole booking.',
     },
     nextDates: 'Next dates',
     onRequest: 'Price on request',
@@ -85,18 +88,18 @@ export default {
     title: 'About us',
     description: 'Luana, Dennis and Michael: the people who welcome you to B&B Da Luana in San Giovanni Suergiu, Sardinia.',
     heading: 'The people behind B&B Da Luana',
-    intro: 'Three different crafts, one idea of hospitality: making you feel at home in Sardinia.',
+    intro: 'There are three of us. Here’s who does what.',
     meet: 'Meet Luana, Dennis and Michael',
     people: {
       luana: { role: 'Owner and soul of the B&B', text: [
-        'For Luana, Sardinia isn’t a backdrop: it’s home, roots and character. She brings it to the table with salumi and formaggi from local producers, lights it with the barbecue fire and closes it by hand, one culurgione at a time.',
-        'The B&B carries her name for a simple reason: here you are her guest, not a room number.',
+        'The B&B has her name on it and, in practice, it is her. She opens the door, pours your welcome Spritz and, on masterclass day, won’t let you go until your culurgiones stay shut.',
+        'She’s deeply attached to Sardinia. Ask her which beach to go to and set some time aside: it’ll be a long answer.',
       ] },
       dennis: { role: 'Customer Experience Executive', text: [
-        'Ten years in hospitality teach you that people always notice the details. Dennis takes care of them before you even need to ask: from your first question to the last goodbye, the goal is a stay that runs smoothly.',
+        'Ten years in hospitality, and plenty of odd requests heard along the way. Feel free to add yours: a late flight, allergies, a last-minute change of plan. Dennis is the one to tell.',
       ] },
       michael: { role: 'Operations, Data & Security Lead', text: [
-        'The control room behind the scenes. Michael coordinates the day-to-day work and keeps data and bookings safe, with the rigour of someone who works in Data and AI at a Belgian bank. You just think about the sea.',
+        'Works in Data and AI at a Belgian bank. At the B&B the numbers are smaller: three rooms, one calendar, zero double bookings. Michael also coordinates everyone’s work and protects the details you give us when you book.',
       ] },
     },
   },
@@ -104,7 +107,7 @@ export default {
   gallery: { of: 'Photos of', previous: 'Previous photo', next: 'Next photo', example: 'Example photo', examples: 'Example photos' },
 
   photos: {
-    terrace: 'Terrazza Martini', aperitivo: 'Aperitivo with a tagliere of salumi and formaggi', kitchen: 'The shared kitchen',
+    terrace: 'Terrazza Martini', aperitivo: 'Aperitivo with a tagliere of salumi and formaggi',
     breakfast: 'Breakfast', barbecue: 'Barbecue', masterclass: 'Culurgiones, handmade Sardinian filled pasta',
     car: 'Rental car', sup: 'SUP board', kite: 'Kitesurf equipment',
   },
@@ -112,7 +115,7 @@ export default {
   rooms: { premium: 'Premium room', standard: 'Standard room' },
   extras: {
     breakfast: 'Breakfast', barbecue: 'Barbecue cooked by Luana', masterclass: 'Culurgiones masterclass',
-    car: 'Rental car', sup: 'SUP board', kite: 'Kitesurf equipment',
+    car: 'Rental car', sup: 'SUP board', kite: 'Kitesurf equipment', transfer: 'Airport transfer',
   },
 
   book: {
@@ -138,7 +141,8 @@ export default {
     roomsTitle: 'Who’s coming, and which room?',
     guests: 'Guests',
     fewer: 'Fewer', more: 'More',
-    roomFacts: ['King-size bed', 'Private bathroom', 'Hairdryer', 'Up to {n} guests'],
+    roomFacts: ['King-size bed', 'Private bathroom', 'Hairdryer', 'Up to {n} guests'], kitchenFact: 'Use of the kitchen',
+    parkingFacts: { private: 'Private parking', street: 'Street parking' },
     forNights: 'for {nights}',
     none: 'Taken on your dates',
     add: 'Add', remove: 'Remove',
@@ -153,6 +157,8 @@ export default {
     barbecueLine: 'By reservation only, for one evening of your stay. Luana cooks: everything included, with house wine.',
     masterclassLine: 'From {start}: two hours with Luana, step by step to your first culurgiones. Lunch at {lunch} is included.',
     carLine: 'For the days you choose.', supLine: 'For the days you choose.', kiteLine: 'For the days you choose.',
+    transferLine: 'We pick you up at Cagliari airport and take you back when you leave. Write your flight numbers and times in the notes below.',
+    roundTrip: 'round trip',
     rentedOut: 'Already rented out on your dates.',
     from: 'From', days: 'Days', quantity: 'How many',
     days_one: '1 day', days_other: '{n} days', daysFrom: '{days} from {date}',
@@ -173,7 +179,7 @@ export default {
     people_one: '1 person', people_other: '{n} people',
     total: 'Total',
     toConfirm: 'To be confirmed', priceToConfirm: 'Price to be confirmed',
-    units: { room: 'per night', breakfast: 'per person, per day', barbecue: 'per person, all in', masterclass: 'per person', car: 'per day', sup: 'per day', kite: 'per day' },
+    units: { room: 'per night', breakfast: 'per person, per day', barbecue: 'per person, all in', masterclass: 'per person', car: 'per day', sup: 'per day', kite: 'per day', transfer: 'round trip' },
     plusExtras: 'Plus the extras marked “to be confirmed”. We’ll tell you the price before your stay.',
     aperitivo: 'Welcome aperitivo (1 drink per person)', included: 'Included',
     payLater: 'Nothing to pay now. You pay at the B&B.',

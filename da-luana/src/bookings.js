@@ -38,6 +38,7 @@ export function prepare(input, now = today(site.timezone)) {
 
   const extras = {};
   if (input.extras?.breakfast === true) extras.breakfast = { people: guests, mornings: nights };
+  if (input.extras?.transfer) extras.transfer = { roundTrip: true };
   const { barbecue, masterclass } = input.extras ?? {};
   if (barbecue) {
     check(isDate(barbecue.date) && barbecue.date >= checkIn && barbecue.date < checkOut, 'extras');

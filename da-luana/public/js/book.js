@@ -20,7 +20,7 @@ const goTo = (el) => el.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smoo
 const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const state = {
   checkIn: null, checkOut: null, guests: 2, rooms: [], // ids of the rooms added
-  breakfast: false, barbecue: null, masterclass: null, ...Object.fromEntries(rentals.map((x) => [x, null])), month: null, requestId: newId(),
+  breakfast: false, transfer: false, barbecue: null, masterclass: null, ...Object.fromEntries(rentals.map((x) => [x, null])), month: null, requestId: newId(),
 };
 let rented = {}; // { item: { day: how many are out } }
 
@@ -155,11 +155,11 @@ function drawExtras() {
     ${row('breakfast', t.breakfastLine)}
     ${row('barbecue', t.barbecueLine, when('barbecue', evenings(), t.evening))}
     ${row('masterclass', options.length ? fill(t.masterclassLine, extras.masterclass) : noClass, when('masterclass', options, t.day), !options.length)}</ul>
-    <h3>${esc(t.rentTitle)}</h3><ul class="choices">${rentals.map(rental).join('')}</ul>`);
+    <h3>${esc(t.rentTitle)}</h3><ul class="choices">${rentals.map(rental).join('')}${row('transfer', t.transferLine)}</ul>`);
 }
 $('extra-list').addEventListener('change', (e) => {
   const { check, extra, from } = e.target.dataset;
-  if (check === 'breakfast') state.breakfast = e.target.checked;
+  if (check === 'breakfast' || check === 'transfer') state[check] = e.target.checked;
   else if (rentals.includes(check)) {
     const start = rentStarts(check)[0];
     state[check] = e.target.checked ? { from: start, days: Math.min(nights(), longestRent(check, start, 1)), quantity: 1 } : null;
@@ -183,7 +183,7 @@ function linesFor(s) {
   const lines = rooms.filter((r) => s.rooms.includes(r.id)).map((r) =>
     [`${r.name}, ${count('nights', s.nights)}`, s.nights * roomTypes[r.type].price]);
   for (const [name, x] of Object.entries(s.extras)) {
-    const what = x.days
+    const what = x.roundTrip ? t.roundTrip : x.days
       ? `${x.quantity > 1 ? `${x.quantity} × ` : ''}${fill(t.daysFrom, { days: count('days', x.days), date: midDate(x.from) })}`
       : `${count('people', x.people)}${x.date ? `, ${midDate(x.date)}` : ''}${x.time ? `, ${x.time}` : ''}`;
     lines.push([`${extraNames[name]}, ${what}`, extraAmount(extras[name], x)]);
@@ -195,6 +195,7 @@ function chosenExtras() {
   if (state.breakfast) x.breakfast = { people: state.guests, mornings: nights() };
   if (state.barbecue) x.barbecue = state.barbecue;
   for (const name of ['masterclass', ...rentals]) if (state[name]) x[name] = state[name];
+  if (state.transfer) x.transfer = { roundTrip: true };
   if (x.masterclass) x.masterclass = { ...x.masterclass, time: extras.masterclass.start };
   return x;
 }

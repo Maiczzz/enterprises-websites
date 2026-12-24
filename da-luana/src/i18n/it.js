@@ -20,7 +20,7 @@ export default {
     roomsTitle: 'Tre camere, tre nomi',
     roomsIntro: 'Ogni camera ha un letto king size e un bagno tutto per te.',
     roomTexts: {
-      premium: 'La nostra camera migliore, con il nome del dio del mare.',
+      premium: 'La nostra camera migliore, con il nome del dio del mare. È l’unica con l’uso della cucina.',
       'standard-1': 'Porta il nome del corallo rosso dei mari sardi.',
       'standard-2': 'Porta il nome del vento che pulisce il cielo dell’isola.',
     },
@@ -34,12 +34,14 @@ export default {
 
     includedTitle: 'Incluso con ogni camera',
     included: [
-      ['Bagno privato', 'Uno per ogni camera, con il suo asciugacapelli.'],
+      ['Bagno privato', 'Uno per ogni camera, solo tuo.'],
       ['Lenzuola fresche e pulite', 'Su un letto king size, pronto al tuo arrivo.'],
-      ['Cucina comune', 'Per cucinare quello che hai trovato al mercato.'],
+      ['Asciugacapelli', 'In ogni bagno.'],
       ['Terrazza Martini', 'La nostra terrazza, comune a tutti gli ospiti, per mattine lente e serate lunghe.'],
       ['Macchina del caffè', 'Con le cialde, quando ne hai voglia.'],
       ['Aperitivo di benvenuto', 'Il primo giorno: un drink a scelta e un tagliere.'],
+      ['Wi-Fi', 'Per tutti gli ospiti.'],
+      ['Parcheggio', 'Privato per la {room}, a bordo strada per le altre due camere.'],
     ],
 
     extrasTitle: 'Colazione e barbecue',
@@ -61,6 +63,7 @@ export default {
       car: 'Per raggiungere spiagge e paesi lungo la costa, con i tuoi tempi.',
       sup: 'Per le mattine calme, quando il mare è piatto.',
       kite: 'Per i giorni di vento, con l’acqua bassa di Punta Trettu a due passi.',
+      transfer: 'Ti veniamo a prendere all’aeroporto di Cagliari e ti riportiamo lì alla partenza. Il prezzo è per tutta la prenotazione.',
     },
     nextDates: 'Prossime date',
     onRequest: 'Prezzo su richiesta',
@@ -85,18 +88,18 @@ export default {
     title: 'Chi siamo',
     description: 'Luana, Dennis e Michael: le persone che ti accolgono al B&B Da Luana, a San Giovanni Suergiu, in Sardegna.',
     heading: 'Chi ti accoglie al B&B Da Luana',
-    intro: 'Tre mestieri diversi, una sola idea di ospitalità: farti sentire a casa, in Sardegna.',
+    intro: 'Siamo in tre. Ecco chi fa cosa.',
     meet: 'Conosci Luana, Dennis e Michael',
     people: {
       luana: { role: 'Proprietaria e anima del B&B', text: [
-        'Per Luana la Sardegna non è uno sfondo: è casa, radici e carattere. La porta in tavola con i salumi e i formaggi dei produttori locali, la accende con il fuoco del barbecue e la chiude a mano, un culurgione alla volta.',
-        'Il B&B porta il suo nome per un motivo semplice: qui sei ospite suo, non un numero di camera.',
+        'Il B&B porta il suo nome e, in pratica, è lei. Ti apre la porta, ti versa lo Spritz di benvenuto e, il giorno della masterclass, non ti molla finché i tuoi culurgiones non stanno chiusi.',
+        'Alla Sardegna è attaccatissima. Chiedile in che spiaggia andare e prenditi un po’ di tempo: la risposta sarà lunga.',
       ] },
       dennis: { role: 'Customer Experience Executive', text: [
-        'Dieci anni di hospitality insegnano che i dettagli si notano sempre. Dennis li cura prima ancora che tu debba chiedere: dalla prima domanda all’ultimo saluto, l’obiettivo è un soggiorno che fila liscio.',
+        'Dieci anni nell’hospitality, e di richieste strane ne ha sentite parecchie. Aggiungi pure la tua: volo in ritardo, allergie, programmi cambiati all’ultimo. È a Dennis che devi dirlo.',
       ] },
       michael: { role: 'Operations, Data & Security Lead', text: [
-        'La regia dietro le quinte. Michael coordina il lavoro di ogni giorno e tiene al sicuro dati e prenotazioni, con il rigore di chi si occupa di Data e AI in una banca belga. Tu pensa al mare.',
+        'Si occupa di Data e AI in una banca belga. Al B&B i numeri sono più piccoli: tre camere, un calendario, zero doppie prenotazioni. Michael coordina anche il lavoro di tutti e protegge i dati che ci lasci quando prenoti.',
       ] },
     },
   },
@@ -104,7 +107,7 @@ export default {
   gallery: { of: 'Foto di', previous: 'Foto precedente', next: 'Foto successiva', example: 'Foto di esempio', examples: 'Foto di esempio' },
 
   photos: {
-    terrace: 'Terrazza Martini', aperitivo: 'Aperitivo con un tagliere di salumi e formaggi', kitchen: 'La cucina comune',
+    terrace: 'Terrazza Martini', aperitivo: 'Aperitivo con un tagliere di salumi e formaggi',
     breakfast: 'La colazione', barbecue: 'Il barbecue', masterclass: 'Culurgiones fatti a mano',
     car: 'L’auto a noleggio', sup: 'La tavola SUP', kite: 'L’attrezzatura da kitesurf',
   },
@@ -112,7 +115,7 @@ export default {
   rooms: { premium: 'Camera premium', standard: 'Camera standard' },
   extras: {
     breakfast: 'Colazione', barbecue: 'Barbecue cucinato da Luana', masterclass: 'Masterclass di culurgiones',
-    car: 'Auto a noleggio', sup: 'Tavola SUP', kite: 'Attrezzatura da kitesurf',
+    car: 'Auto a noleggio', sup: 'Tavola SUP', kite: 'Attrezzatura da kitesurf', transfer: 'Transfer aeroporto',
   },
 
   book: {
@@ -138,7 +141,8 @@ export default {
     roomsTitle: 'In quanti siete, e quale camera?',
     guests: 'Ospiti',
     fewer: 'Meno', more: 'Più',
-    roomFacts: ['Letto king size', 'Bagno privato', 'Asciugacapelli', 'Fino a {n} ospiti'],
+    roomFacts: ['Letto king size', 'Bagno privato', 'Asciugacapelli', 'Fino a {n} ospiti'], kitchenFact: 'Uso della cucina',
+    parkingFacts: { private: 'Parcheggio privato', street: 'Parcheggio a bordo strada' },
     forNights: 'per {nights}',
     none: 'Occupata nelle tue date',
     add: 'Aggiungi', remove: 'Togli',
@@ -153,6 +157,8 @@ export default {
     barbecueLine: 'Solo su prenotazione, per una sera del soggiorno. Cucina Luana: tutto incluso, con il vino della casa.',
     masterclassLine: 'Dalle {start}: due ore con Luana, passo dopo passo fino ai tuoi primi culurgiones. Pranzo alle {lunch} incluso.',
     carLine: 'Per i giorni che scegli.', supLine: 'Per i giorni che scegli.', kiteLine: 'Per i giorni che scegli.',
+    transferLine: 'Ti veniamo a prendere all’aeroporto di Cagliari e ti riportiamo lì alla partenza. Scrivi numero e orario dei voli nelle note, qui sotto.',
+    roundTrip: 'andata e ritorno',
     rentedOut: 'Già noleggiata nelle tue date.',
     from: 'Dal', days: 'Giorni', quantity: 'Quanti',
     days_one: '1 giorno', days_other: '{n} giorni', daysFrom: '{days} da {date}',
@@ -173,7 +179,7 @@ export default {
     people_one: '1 persona', people_other: '{n} persone',
     total: 'Totale',
     toConfirm: 'Da confermare', priceToConfirm: 'Prezzo da confermare',
-    units: { room: 'a notte', breakfast: 'a persona, al giorno', barbecue: 'a persona, tutto incluso', masterclass: 'a persona', car: 'al giorno', sup: 'al giorno', kite: 'al giorno' },
+    units: { room: 'a notte', breakfast: 'a persona, al giorno', barbecue: 'a persona, tutto incluso', masterclass: 'a persona', car: 'al giorno', sup: 'al giorno', kite: 'al giorno', transfer: 'andata e ritorno' },
     plusExtras: 'Più gli extra “da confermare”. Ti diremo il prezzo prima del soggiorno.',
     aperitivo: 'Aperitivo di benvenuto (1 drink a persona)', included: 'Incluso',
     payLater: 'Non paghi nulla adesso. Si paga in struttura.',

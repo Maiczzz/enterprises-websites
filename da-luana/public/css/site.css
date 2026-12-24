@@ -145,12 +145,9 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
 .included dl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin-top: 28px; }
 .included .icon { width: 30px; height: 30px; margin-bottom: 10px; color: var(--sea); }
 .included dt, .places dt { font-size: 1.12rem; margin-bottom: 4px; }
-/* two photos of different size, one overlapping the other */
 .house { position: relative; min-height: 440px; }
-.house .gallery { position: absolute; display: flex; flex-direction: column; }
+.house .gallery { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .house .photo { flex: 1; aspect-ratio: auto; }
-.house .gallery:first-child { inset: 0 18% 26% 0; }
-.house .gallery:last-child { inset: 48% 0 0 40%; background: var(--tint); border: solid var(--tint); border-width: 12px 0 0 12px; border-top-left-radius: 26px; }
 
 /* ---------- extras ---------- */
 .table { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 72px) clamp(28px, 4vw, 56px); margin-top: 40px; }
@@ -158,6 +155,11 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
 .table.three { grid-template-columns: repeat(3, 1fr); }
 .table .line { margin: 18px 0 6px; }
 .table article p:last-child { margin: 0; max-width: 34em; }
+
+/* the airport transfer, under the rentals */
+.transfer { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 24px; align-items: center; margin-top: clamp(36px, 5vw, 56px); padding: 24px 28px; border-radius: var(--round); background: var(--tint); }
+.transfer .icon { width: 34px; height: 34px; color: var(--sea); }
+.transfer p { margin: 4px 0 0; }
 
 /* the masterclass: the one dark, full-width moment of the page */
 .class { display: grid; grid-template-columns: 1fr 1fr; background: var(--sea); color: #fff; }
@@ -389,6 +391,8 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
   .table, .fields, footer, .sights, .places { grid-template-columns: minmax(0, 1fr); }
   .sights img { height: 62vw; }
   .words { padding-top: 88px; }
+  .transfer { grid-template-columns: auto 1fr; padding: 20px; }
+  .transfer .price { grid-column: 2; }
   .person, .person:first-child { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 0; }
   .person:first-child div { padding: 4px 20px 24px; }
   .person:not(:first-child) img { max-width: 260px; }

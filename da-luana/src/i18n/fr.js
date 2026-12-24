@@ -20,7 +20,7 @@ const fr = {
     roomsTitle: 'Trois chambres, trois noms',
     roomsIntro: 'Chaque chambre a un lit king size et une salle de bain rien que pour vous.',
     roomTexts: {
-      premium: 'Notre plus belle chambre, qui porte le nom du dieu de la mer.',
+      premium: 'Notre plus belle chambre, qui porte le nom du dieu de la mer. C’est la seule avec accès à la cuisine.',
       'standard-1': 'Elle porte le nom du corail rouge des mers de Sardaigne.',
       'standard-2': 'Elle porte le nom du vent de nord-ouest qui dégage le ciel de l’île.',
     },
@@ -34,12 +34,14 @@ const fr = {
 
     includedTitle: 'Inclus avec chaque chambre',
     included: [
-      ['Salle de bain privée', 'Une par chambre, avec son sèche-cheveux.'],
+      ['Salle de bain privée', 'Une par chambre, rien que pour vous.'],
       ['Draps propres et frais', 'Sur un lit king size, prêt à votre arrivée.'],
-      ['Cuisine commune', 'Pour cuisiner ce que vous avez trouvé au marché.'],
+      ['Sèche-cheveux', 'Dans chaque salle de bain.'],
       ['Terrazza Martini', 'Notre terrasse, commune à tous les voyageurs, pour les matins tranquilles et les longues soirées.'],
       ['Machine à café', 'Avec des dosettes, quand vous en avez envie.'],
       ['Apéritif de bienvenue', 'Le premier jour : une boisson au choix et une planche.'],
+      ['Wi-Fi', 'Pour tous les voyageurs.'],
+      ['Parking', 'Privé pour la {room}, dans la rue pour les deux autres chambres.'],
     ],
 
     extrasTitle: 'Petit-déjeuner et barbecue',
@@ -61,6 +63,7 @@ const fr = {
       car: 'Pour rejoindre à votre rythme les plages et les villages de la côte.',
       sup: 'Pour les matins calmes, quand la mer est plate.',
       kite: 'Pour les jours de vent, avec les eaux peu profondes de Punta Trettu tout près.',
+      transfer: 'Nous venons vous chercher à l’aéroport de Cagliari et nous vous y ramenons à votre départ. Le prix vaut pour toute la réservation.',
     },
     nextDates: 'Prochaines dates',
     onRequest: 'Prix sur demande',
@@ -84,18 +87,18 @@ const fr = {
     title: 'Qui sommes-nous',
     description: 'Luana, Dennis et Michael : les personnes qui vous accueillent au B&B Da Luana à San Giovanni Suergiu, en Sardaigne.',
     heading: 'L’équipe du B&B Da Luana',
-    intro: 'Trois métiers différents, une seule idée de l’hospitalité : que vous vous sentiez chez vous en Sardaigne.',
+    intro: 'Nous sommes trois. Voici qui fait quoi.',
     meet: 'Découvrez Luana, Dennis et Michael',
     people: {
       luana: { role: 'Propriétaire et âme du B&B', text: [
-        'Pour Luana, la Sardaigne n’est pas un décor : c’est sa maison, ses racines, son caractère. Elle l’apporte à table avec la charcuterie et les fromages des producteurs locaux, l’allume avec le feu du barbecue et la referme à la main, un culurgione après l’autre.',
-        'Le B&B porte son nom pour une raison simple : ici, vous êtes son invité, pas un numéro de chambre.',
+        'Le B&B porte son nom et, en pratique, c’est elle. Elle vous ouvre la porte, vous sert le Spritz de bienvenue et, le jour de la masterclass, ne vous lâche pas avant que vos culurgiones tiennent bien fermés.',
+        'Elle est très attachée à la Sardaigne. Demandez-lui sur quelle plage aller et prévoyez un peu de temps : la réponse sera longue.',
       ] },
       dennis: { role: 'Customer Experience Executive', text: [
-        'Dix ans dans l’hôtellerie et l’accueil apprennent que les détails se remarquent toujours. Dennis s’en occupe avant même que vous ayez à demander : de la première question au dernier au revoir, l’objectif est un séjour sans accroc.',
+        'Dix ans dans l’hôtellerie, et pas mal de demandes insolites entendues en chemin. Ajoutez la vôtre : vol en retard, allergies, changement de programme de dernière minute. C’est à Dennis qu’il faut le dire.',
       ] },
       michael: { role: 'Operations, Data & Security Lead', text: [
-        'La régie en coulisses. Michael coordonne le travail de tous les jours et protège les données et les réservations, avec la rigueur qu’exigent la Data et l’IA dans une banque belge. Vous, pensez à la mer.',
+        'Travaille dans la Data et l’IA pour une banque belge. Au B&B, les chiffres sont plus petits : trois chambres, un calendrier, zéro double réservation. Michael coordonne aussi le travail de tous et protège les données que vous nous laissez en réservant.',
       ] },
     },
   },
@@ -103,7 +106,7 @@ const fr = {
   gallery: { of: 'Photos de', previous: 'Photo précédente', next: 'Photo suivante', example: 'Photo d’exemple', examples: 'Photos d’exemple' },
 
   photos: {
-    terrace: 'Terrazza Martini', aperitivo: 'Apéritif avec une planche de charcuterie et de fromages', kitchen: 'La cuisine commune',
+    terrace: 'Terrazza Martini', aperitivo: 'Apéritif avec une planche de charcuterie et de fromages',
     breakfast: 'Le petit-déjeuner', barbecue: 'Le barbecue', masterclass: 'Culurgiones faits à la main',
     car: 'La voiture de location', sup: 'La planche de SUP', kite: 'L’équipement de kitesurf',
   },
@@ -111,7 +114,7 @@ const fr = {
   rooms: { premium: 'Chambre premium', standard: 'Chambre standard' },
   extras: {
     breakfast: 'Petit-déjeuner', barbecue: 'Barbecue cuisiné par Luana', masterclass: 'Masterclass de culurgiones',
-    car: 'Voiture de location', sup: 'Planche de SUP', kite: 'Équipement de kitesurf',
+    car: 'Voiture de location', sup: 'Planche de SUP', kite: 'Équipement de kitesurf', transfer: 'Transfert aéroport',
   },
 
   book: {
@@ -137,7 +140,8 @@ const fr = {
     roomsTitle: 'Combien êtes-vous, et quelle chambre ?',
     guests: 'Voyageurs',
     fewer: 'Moins', more: 'Plus',
-    roomFacts: ['Lit king size', 'Salle de bain privée', 'Sèche-cheveux', 'Jusqu’à {n} personnes'],
+    roomFacts: ['Lit king size', 'Salle de bain privée', 'Sèche-cheveux', 'Jusqu’à {n} personnes'], kitchenFact: 'Accès à la cuisine',
+    parkingFacts: { private: 'Parking privé', street: 'Stationnement dans la rue' },
     forNights: 'pour {nights}',
     none: 'Occupée à vos dates',
     add: 'Ajouter', remove: 'Retirer',
@@ -152,6 +156,8 @@ const fr = {
     barbecueLine: 'Uniquement sur réservation, pour un soir de votre séjour. Luana cuisine : tout est compris, avec le vin de la maison.',
     masterclassLine: 'À partir de {start} : deux heures avec Luana, pas à pas jusqu’à vos premiers culurgiones. Le déjeuner à {lunch} est compris.',
     carLine: 'Pour les jours de votre choix.', supLine: 'Pour les jours de votre choix.', kiteLine: 'Pour les jours de votre choix.',
+    transferLine: 'Nous venons vous chercher à l’aéroport de Cagliari et nous vous y ramenons à votre départ. Indiquez les numéros et horaires de vos vols dans les remarques ci-dessous.',
+    roundTrip: 'aller-retour',
     rentedOut: 'Déjà en location à vos dates.',
     from: 'À partir du', days: 'Jours', quantity: 'Combien',
     days_one: '1 jour', days_other: '{n} jours', daysFrom: '{days} à partir du {date}',
@@ -172,7 +178,7 @@ const fr = {
     people_one: '1 personne', people_other: '{n} personnes',
     total: 'Total',
     toConfirm: 'À confirmer', priceToConfirm: 'Prix à confirmer',
-    units: { room: 'par nuit', breakfast: 'par personne, par jour', barbecue: 'par personne, tout compris', masterclass: 'par personne', car: 'par jour', sup: 'par jour', kite: 'par jour' },
+    units: { room: 'par nuit', breakfast: 'par personne, par jour', barbecue: 'par personne, tout compris', masterclass: 'par personne', car: 'par jour', sup: 'par jour', kite: 'par jour', transfer: 'aller-retour' },
     plusExtras: 'Plus les extras « à confirmer ». Nous vous dirons le prix avant votre séjour.',
     aperitivo: 'Apéritif de bienvenue (1 boisson par personne)', included: 'Compris',
     payLater: 'Rien à payer maintenant. Vous payez sur place.',

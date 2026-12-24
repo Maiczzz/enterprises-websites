@@ -19,11 +19,19 @@ const shapes = {
   drinks: '<path d="M8 22h8" /><path d="M7 10h10" /><path d="M12 15v7" /><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5" />',
   salumi: '<path d="M13.144 21.144A7.274 10.445 45 1 0 2.856 10.856" /><path d="M13.144 21.144A7.274 4.365 45 0 0 2.856 10.856a7.274 4.365 45 0 0 10.288 10.288" /><path d="M16.565 10.435 18.6 8.4a2.501 2.501 0 1 0 1.65-4.65 2.5 2.5 0 1 0-4.66 1.66l-2.024 2.025" /><path d="m8.5 16.5-1-1" />',
   local: '<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />',
+  plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" />',
+  wifi: '<path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.859a10 10 0 0 1 14 0" /><path d="M8.5 16.429a5 5 0 0 1 7 0" />',
+  parking: '<path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" /><rect width="18" height="18" x="3" y="3" rx="2" />',
   down: '<path d="m6 9 6 6 6-6" />',
 };
 
 export const icon = (name) => html`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${raw(shapes[name])}</svg>`;
 
-/** What every room offers, as a row of icons. */
-export const roomFacts = (lang, type) => html`<ul class="facts">${dictionaries[lang].book.roomFacts.map((text, i) => html`
-  <li>${icon(['bed', 'shower', 'dryer', 'guests'][i])} ${fill(text, { n: roomTypes[type].sleeps })}</li>`)}</ul>`;
+/** What a room offers, as a row of icons. */
+export function roomFacts(lang, type) {
+  const { roomFacts: texts, parkingFacts, kitchenFact } = dictionaries[lang].book, { sleeps, parking, kitchen } = roomTypes[type];
+  const facts = texts.map((text, i) => [['bed', 'shower', 'dryer', 'guests'][i], fill(text, { n: sleeps })]);
+  facts.push(['parking', parkingFacts[parking]]);
+  if (kitchen) facts.push(['kitchen', kitchenFact]);
+  return html`<ul class="facts">${facts.map(([name, text]) => html`<li>${icon(name)} ${text}</li>`)}</ul>`;
+}

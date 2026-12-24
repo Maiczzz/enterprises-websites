@@ -17,10 +17,11 @@ export const site = {
   checkOutBy: null, // e.g. '10:00'
 };
 
-// Prices are in euro cents, per room per night.
+// Prices are in euro cents, per room per night. `kitchen`: guests of this room may use the kitchen.
+// `parking`: 'private' or 'street'.
 export const roomTypes = {
-  premium: { price: 11500, sleeps: 2 },
-  standard: { price: 8900, sleeps: 2 },
+  premium: { price: 11900, sleeps: 2, parking: 'private', kitchen: true },
+  standard: { price: 8900, sleeps: 2, parking: 'street' },
 };
 
 // `name` is what guests see. `photos` is the name of its picture files in public/photos.
@@ -37,6 +38,7 @@ export const extras = {
   breakfast: { price: 1500 }, // per person per morning
   barbecue: { price: 5000 }, // per person, by reservation; guests never use it on their own
   masterclass: { price: 7000, firstDate: '2027-01-09', everyDays: 14, start: '10:00', lunch: '12:30' }, // per person
+  transfer: { price: 10000 }, // per booking: Cagliari airport to the B&B and back
   // Rentals, per day. `units` is how many you own: the site never rents out more than that on one day.
   car: { price: 3000, units: 1 },
   sup: { price: 4000, units: 1 },

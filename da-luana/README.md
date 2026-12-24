@@ -39,7 +39,7 @@ To add a language, copy `src/i18n/en.js`, translate it, add it to `src/i18n/inde
 
 Put the files in `public/photos` with these names (`.jpg`, `.png`, `.webp` or `.avif`). Each one replaces the example photo from `public/examples`. Don't go live with example photos of the rooms: guests must see the real ones.
 
-`nettuno` · `corallo` · `maestrale` · `terrace` · `kitchen` · `aperitivo` · `breakfast` · `barbecue` · `masterclass` · `car` · `sup` · `kite`
+`nettuno` · `corallo` · `maestrale` · `terrace` · `aperitivo` · `breakfast` · `barbecue` · `masterclass` · `car` · `sup` · `kite`
 
 For more photos of the same thing add a number: `nettuno.jpg`, `nettuno-2.jpg`, `nettuno-3.jpg`. They become a gallery with arrows under the picture. Resize them to about 1600 px wide first, or pages will load slowly on phones.
 

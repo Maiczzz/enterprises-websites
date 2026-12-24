@@ -20,7 +20,7 @@ export default {
     roomsTitle: 'Drie kamers, drie namen',
     roomsIntro: 'Elke kamer heeft een kingsize bed en een badkamer die alleen voor jou is.',
     roomTexts: {
-      premium: 'Onze mooiste kamer, genoemd naar de god van de zee.',
+      premium: 'Onze mooiste kamer, genoemd naar de god van de zee. Alleen hier mag je ook de keuken gebruiken.',
       'standard-1': 'Genoemd naar het rode koraal uit de zeeën van Sardinië.',
       'standard-2': 'Genoemd naar de noordwestenwind die de lucht boven het eiland schoonveegt.',
     },
@@ -34,12 +34,14 @@ export default {
 
     includedTitle: 'Inbegrepen bij elke kamer',
     included: [
-      ['Eigen badkamer', 'Eén per kamer, met een eigen haardroger.'],
+      ['Eigen badkamer', 'Eén per kamer, helemaal voor jezelf.'],
       ['Schone, frisse lakens', 'Op een kingsize bed, klaar als je aankomt.'],
-      ['Gedeelde keuken', 'Kook met wat je op de markt hebt gevonden.'],
+      ['Haardroger', 'In elke badkamer.'],
       ['Terrazza Martini', 'Ons terras voor alle gasten, voor rustige ochtenden en lange avonden.'],
       ['Koffiezetapparaat', 'Met koffiepads, wanneer je maar wilt.'],
       ['Welkomstaperitivo', 'Op je eerste dag: een drankje naar keuze en een tagliere.'],
+      ['Wifi', 'Voor alle gasten.'],
+      ['Parkeren', 'Privé voor de {room}, langs de straat voor de andere twee kamers.'],
     ],
 
     extrasTitle: 'Ontbijt en barbecue',
@@ -61,6 +63,7 @@ export default {
       car: 'Bezoek de stranden en dorpen verderop langs de kust in je eigen tempo.',
       sup: 'Voor kalme ochtenden, als de zee vlak is.',
       kite: 'Voor winderige dagen, met het ondiepe water van Punta Trettu vlakbij.',
+      transfer: 'We halen je op van de luchthaven van Cagliari en brengen je bij vertrek weer terug. De prijs geldt voor je hele boeking.',
     },
     nextDates: 'Volgende data',
     onRequest: 'Prijs op aanvraag',
@@ -84,18 +87,18 @@ export default {
     title: 'Over ons',
     description: 'Luana, Dennis en Michael: de mensen die je verwelkomen bij B&B Da Luana in San Giovanni Suergiu, Sardinië.',
     heading: 'De mensen achter B&B Da Luana',
-    intro: 'Drie verschillende vakken, één idee van gastvrijheid: dat jij je thuis voelt op Sardinië.',
+    intro: 'We zijn met z’n drieën. Dit is wie wat doet.',
     meet: 'Maak kennis met Luana, Dennis en Michael',
     people: {
       luana: { role: 'Eigenares en ziel van de B&B', text: [
-        'Voor Luana is Sardinië geen decor, maar thuis, wortels en karakter. Ze brengt het eiland op tafel: met salumi en kazen van lokale producenten, met het vuur van de barbecue en met culurgiones die ze een voor een met de hand sluit.',
-        'De B&B draagt haar naam om een simpele reden: hier ben je bij haar te gast en geen kamernummer.',
+        'De B&B draagt haar naam, en eigenlijk ís zij de B&B. Ze doet de deur voor je open, schenkt je welkomst-Spritz in en laat je bij de masterclass niet gaan voordat je culurgiones dicht blijven.',
+        'Ze is erg gehecht aan Sardinië. Vraag haar naar welk strand je moet en trek er wat tijd voor uit: het wordt een lang antwoord.',
       ] },
       dennis: { role: 'Customer Experience Executive', text: [
-        'Tien jaar in de hospitality leert je dat details altijd opvallen. Dennis zorgt ervoor nog voordat je iets hoeft te vragen: van je eerste vraag tot het afscheid is het doel een verblijf dat soepel verloopt.',
+        'Tien jaar in de hospitality, en onderweg heel wat vreemde verzoeken gehoord. Die van jou kan er nog bij: een vertraagde vlucht, allergieën, plannen die op het laatste moment veranderen. Vertel het Dennis.',
       ] },
       michael: { role: 'Operations, Data & Security Lead', text: [
-        'De regie achter de schermen. Michael coördineert het dagelijkse werk en houdt gegevens en boekingen veilig, met de precisie die Data en AI bij een Belgische bank vragen. Jij denkt alleen aan de zee.',
+        'Werkt met data en AI bij een Belgische bank. In de B&B zijn de getallen kleiner: drie kamers, één kalender, nul dubbele boekingen. Michael coördineert ook het werk van iedereen en beschermt de gegevens die je ons bij het boeken geeft.',
       ] },
     },
   },
@@ -103,7 +106,7 @@ export default {
   gallery: { of: 'Foto’s van', previous: 'Vorige foto', next: 'Volgende foto', example: 'Voorbeeldfoto', examples: 'Voorbeeldfoto’s' },
 
   photos: {
-    terrace: 'Terrazza Martini', aperitivo: 'Aperitivo met een tagliere met salumi en kazen', kitchen: 'De gedeelde keuken',
+    terrace: 'Terrazza Martini', aperitivo: 'Aperitivo met een tagliere met salumi en kazen',
     breakfast: 'Ontbijt', barbecue: 'Barbecue', masterclass: 'Culurgiones, handgemaakte gevulde pasta uit Sardinië',
     car: 'Huurauto', sup: 'SUP-board', kite: 'Kitesurfuitrusting',
   },
@@ -111,7 +114,7 @@ export default {
   rooms: { premium: 'Premium kamer', standard: 'Standaardkamer' },
   extras: {
     breakfast: 'Ontbijt', barbecue: 'Barbecue door Luana', masterclass: 'Masterclass culurgiones',
-    car: 'Huurauto', sup: 'SUP-board', kite: 'Kitesurfuitrusting',
+    car: 'Huurauto', sup: 'SUP-board', kite: 'Kitesurfuitrusting', transfer: 'Luchthaventransfer',
   },
 
   book: {
@@ -137,7 +140,8 @@ export default {
     roomsTitle: 'Met hoeveel zijn jullie, en welke kamer?',
     guests: 'Gasten',
     fewer: 'Minder', more: 'Meer',
-    roomFacts: ['Kingsize bed', 'Eigen badkamer', 'Haardroger', 'Tot {n} gasten'],
+    roomFacts: ['Kingsize bed', 'Eigen badkamer', 'Haardroger', 'Tot {n} gasten'], kitchenFact: 'Gebruik van de keuken',
+    parkingFacts: { private: 'Eigen parkeerplaats', street: 'Parkeren langs de straat' },
     forNights: 'voor {nights}',
     none: 'Bezet op jouw data',
     add: 'Toevoegen', remove: 'Verwijderen',
@@ -152,6 +156,8 @@ export default {
     barbecueLine: 'Alleen op reservering, voor één avond van je verblijf. Luana kookt: alles inbegrepen, met huiswijn.',
     masterclassLine: 'Vanaf {start} uur: twee uur met Luana, stap voor stap naar je eerste culurgiones. De lunch om {lunch} uur is inbegrepen.',
     carLine: 'Voor de dagen die je kiest.', supLine: 'Voor de dagen die je kiest.', kiteLine: 'Voor de dagen die je kiest.',
+    transferLine: 'We halen je op van de luchthaven van Cagliari en brengen je bij vertrek weer terug. Zet je vluchtnummers en vluchttijden hieronder in de opmerkingen.',
+    roundTrip: 'heen en terug',
     rentedOut: 'Al verhuurd op jouw data.',
     from: 'Vanaf', days: 'Dagen', quantity: 'Aantal',
     days_one: '1 dag', days_other: '{n} dagen', daysFrom: '{days} vanaf {date}',
@@ -172,7 +178,7 @@ export default {
     people_one: '1 persoon', people_other: '{n} personen',
     total: 'Totaal',
     toConfirm: 'Nog te bevestigen', priceToConfirm: 'Prijs nog te bevestigen',
-    units: { room: 'per nacht', breakfast: 'per persoon, per dag', barbecue: 'per persoon, alles inbegrepen', masterclass: 'per persoon', car: 'per dag', sup: 'per dag', kite: 'per dag' },
+    units: { room: 'per nacht', breakfast: 'per persoon, per dag', barbecue: 'per persoon, alles inbegrepen', masterclass: 'per persoon', car: 'per dag', sup: 'per dag', kite: 'per dag', transfer: 'heen en terug' },
     plusExtras: 'Plus de extra’s met “nog te bevestigen”. We laten je de prijs vóór je verblijf weten.',
     aperitivo: 'Welkomstaperitivo (1 drankje per persoon)', included: 'Inbegrepen',
     payLater: 'Je hoeft nu niets te betalen. Je betaalt in de B&B.',

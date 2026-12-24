@@ -20,7 +20,7 @@ export default {
     roomsTitle: 'Drei Zimmer, drei Namen',
     roomsIntro: 'Jedes Zimmer hat ein Kingsize-Bett und ein Bad, das nur Ihnen gehört.',
     roomTexts: {
-      premium: 'Unser schönstes Zimmer, benannt nach dem Gott des Meeres.',
+      premium: 'Unser schönstes Zimmer, benannt nach dem Gott des Meeres. Nur hier können Sie auch die Küche nutzen.',
       'standard-1': 'Benannt nach der roten Koralle aus den Meeren Sardiniens.',
       'standard-2': 'Benannt nach dem Nordwestwind, der den Himmel über der Insel klar fegt.',
     },
@@ -34,12 +34,14 @@ export default {
 
     includedTitle: 'In jedem Zimmer inbegriffen',
     included: [
-      ['Eigenes Bad', 'Eines pro Zimmer, jeweils mit Haartrockner.'],
+      ['Eigenes Bad', 'Eines pro Zimmer, nur für Sie.'],
       ['Saubere, frische Bettwäsche', 'Auf einem Kingsize-Bett, bereit bei Ihrer Ankunft.'],
-      ['Gemeinschaftsküche', 'Kochen Sie, was Sie auf dem Markt gefunden haben.'],
+      ['Haartrockner', 'In jedem Bad.'],
       ['Terrazza Martini', 'Unsere Terrasse für alle Gäste, für ruhige Morgen und lange Abende.'],
       ['Kaffeemaschine', 'Mit Kaffeepads, wann immer Sie möchten.'],
       ['Begrüßungs-Aperitivo', 'Am ersten Tag: ein Getränk Ihrer Wahl und ein Tagliere.'],
+      ['WLAN', 'Für alle Gäste.'],
+      ['Parkplatz', 'Privat für die {room}, am Straßenrand für die anderen beiden Zimmer.'],
     ],
 
     extrasTitle: 'Frühstück und Grillen',
@@ -61,6 +63,7 @@ export default {
       car: 'Erreichen Sie die Strände und Dörfer weiter die Küste entlang in Ihrem eigenen Tempo.',
       sup: 'Für ruhige Morgen, wenn das Meer glatt ist.',
       kite: 'Für windige Tage, mit dem flachen Wasser von Punta Trettu ganz in der Nähe.',
+      transfer: 'Wir holen Sie am Flughafen Cagliari ab und bringen Sie zur Abreise wieder hin. Der Preis gilt für die ganze Buchung.',
     },
     nextDates: 'Nächste Termine',
     onRequest: 'Preis auf Anfrage',
@@ -84,18 +87,18 @@ export default {
     title: 'Über uns',
     description: 'Luana, Dennis und Michael: die Menschen, die Sie im B&B Da Luana in San Giovanni Suergiu auf Sardinien empfangen.',
     heading: 'Die Menschen hinter dem B&B Da Luana',
-    intro: 'Drei verschiedene Berufe, eine Idee von Gastfreundschaft: Sie sollen sich auf Sardinien zu Hause fühlen.',
+    intro: 'Wir sind zu dritt. Und so teilen wir uns auf.',
     meet: 'Lernen Sie Luana, Dennis und Michael kennen',
     people: {
       luana: { role: 'Inhaberin und Seele des B&B', text: [
-        'Für Luana ist Sardinien keine Kulisse, sondern Zuhause, Wurzeln und Charakter. Sie bringt die Insel auf den Tisch: mit Salumi und Käse von Erzeugern aus der Gegend, mit dem Feuer des Grills und mit Culurgiones, die sie einzeln von Hand verschließt.',
-        'Das B&B trägt aus einem einfachen Grund ihren Namen: Hier sind Sie bei ihr zu Gast und keine Zimmernummer.',
+        'Das B&B trägt ihren Namen, und eigentlich ist sie das B&B. Sie macht Ihnen die Tür auf, schenkt den Begrüßungs-Spritz ein und lässt Sie bei der Masterclass nicht gehen, bevor Ihre Culurgiones zubleiben.',
+        'An Sardinien hängt sie sehr. Fragen Sie sie nach dem besten Strand und bringen Sie etwas Zeit mit: Die Antwort wird lang.',
       ] },
       dennis: { role: 'Customer Experience Executive', text: [
-        'Zehn Jahre in Hotellerie und Gastgewerbe lehren eines: Details fallen immer auf. Dennis kümmert sich darum, noch bevor Sie fragen müssen. Von der ersten Frage bis zum Abschied ist das Ziel ein Aufenthalt, bei dem alles rundläuft.',
+        'Zehn Jahre im Gastgewerbe, und dabei so manchen ungewöhnlichen Wunsch gehört. Ihrer darf gern dazukommen: verspäteter Flug, Allergien, Planänderung in letzter Minute. Sagen Sie es Dennis.',
       ] },
       michael: { role: 'Operations, Data & Security Lead', text: [
-        'Die Regie hinter den Kulissen. Michael koordiniert die tägliche Arbeit und schützt Daten und Buchungen, mit der Sorgfalt, die Data und KI in einer belgischen Bank verlangen. Sie denken einfach ans Meer.',
+        'Arbeitet mit Daten und KI bei einer belgischen Bank. Im B&B sind die Zahlen kleiner: drei Zimmer, ein Kalender, null Doppelbuchungen. Michael koordiniert außerdem die Arbeit aller und schützt die Daten, die Sie uns bei der Buchung geben.',
       ] },
     },
   },
@@ -103,7 +106,7 @@ export default {
   gallery: { of: 'Fotos von', previous: 'Vorheriges Foto', next: 'Nächstes Foto', example: 'Beispielfoto', examples: 'Beispielfotos' },
 
   photos: {
-    terrace: 'Terrazza Martini', aperitivo: 'Aperitivo mit einem Tagliere mit Salumi und Käse', kitchen: 'Die Gemeinschaftsküche',
+    terrace: 'Terrazza Martini', aperitivo: 'Aperitivo mit einem Tagliere mit Salumi und Käse',
     breakfast: 'Frühstück', barbecue: 'Grillen', masterclass: 'Culurgiones, handgemachte gefüllte Pasta aus Sardinien',
     car: 'Mietwagen', sup: 'SUP-Board', kite: 'Kitesurf-Ausrüstung',
   },
@@ -111,7 +114,7 @@ export default {
   rooms: { premium: 'Premium-Zimmer', standard: 'Standardzimmer' },
   extras: {
     breakfast: 'Frühstück', barbecue: 'Grillessen von Luana', masterclass: 'Culurgiones-Masterclass',
-    car: 'Mietwagen', sup: 'SUP-Board', kite: 'Kitesurf-Ausrüstung',
+    car: 'Mietwagen', sup: 'SUP-Board', kite: 'Kitesurf-Ausrüstung', transfer: 'Flughafentransfer',
   },
 
   book: {
@@ -137,7 +140,8 @@ export default {
     roomsTitle: 'Wie viele sind Sie, und welches Zimmer?',
     guests: 'Gäste',
     fewer: 'Weniger', more: 'Mehr',
-    roomFacts: ['Kingsize-Bett', 'Eigenes Bad', 'Haartrockner', 'Bis zu {n} Gäste'],
+    roomFacts: ['Kingsize-Bett', 'Eigenes Bad', 'Haartrockner', 'Bis zu {n} Gäste'], kitchenFact: 'Küchennutzung',
+    parkingFacts: { private: 'Eigener Parkplatz', street: 'Parken am Straßenrand' },
     forNights: 'für {nights}',
     none: 'An Ihren Daten belegt',
     add: 'Hinzufügen', remove: 'Entfernen',
@@ -152,6 +156,8 @@ export default {
     barbecueLine: 'Nur auf Vorbestellung, für einen Abend Ihres Aufenthalts. Luana kocht: alles inklusive, mit Hauswein.',
     masterclassLine: 'Ab {start} Uhr: zwei Stunden mit Luana, Schritt für Schritt zu Ihren ersten Culurgiones. Das Mittagessen um {lunch} Uhr ist inbegriffen.',
     carLine: 'Für die Tage Ihrer Wahl.', supLine: 'Für die Tage Ihrer Wahl.', kiteLine: 'Für die Tage Ihrer Wahl.',
+    transferLine: 'Wir holen Sie am Flughafen Cagliari ab und bringen Sie zur Abreise wieder hin. Schreiben Sie Flugnummern und Uhrzeiten unten in die Anmerkungen.',
+    roundTrip: 'hin und zurück',
     rentedOut: 'An Ihren Daten schon vermietet.',
     from: 'Ab', days: 'Tage', quantity: 'Anzahl',
     days_one: '1 Tag', days_other: '{n} Tage', daysFrom: '{days} ab {date}',
@@ -172,7 +178,7 @@ export default {
     people_one: '1 Person', people_other: '{n} Personen',
     total: 'Gesamt',
     toConfirm: 'Noch offen', priceToConfirm: 'Preis noch offen',
-    units: { room: 'pro Nacht', breakfast: 'pro Person und Tag', barbecue: 'pro Person, alles inklusive', masterclass: 'pro Person', car: 'pro Tag', sup: 'pro Tag', kite: 'pro Tag' },
+    units: { room: 'pro Nacht', breakfast: 'pro Person und Tag', barbecue: 'pro Person, alles inklusive', masterclass: 'pro Person', car: 'pro Tag', sup: 'pro Tag', kite: 'pro Tag', transfer: 'hin und zurück' },
     plusExtras: 'Dazu kommen die Extras mit dem Hinweis „noch offen“. Den Preis nennen wir Ihnen vor Ihrem Aufenthalt.',
     aperitivo: 'Begrüßungs-Aperitivo (1 Getränk pro Person)', included: 'Inklusive',
     payLater: 'Jetzt müssen Sie nichts bezahlen. Sie zahlen im B&B.',

@@ -114,5 +114,5 @@ test('every example photo exists and is credited', () => {
 
 test('the emails name the room and the masterclass time', () => {
   const { text } = guestEmail(announced[0]);
-  assert.match(text, /Stanza Nettuno \(Camera premium\), 2 notti: 230/);
+  assert.match(text, /Stanza Nettuno \(Camera premium\), 2 notti: 238/);
 });

@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { rooms } from './config.js';
 
 /** The parts of the house and the extras that need the owner's own photos. */
-export const PHOTO_NAMES = [...rooms.map((r) => r.photos), 'terrace', 'kitchen', 'aperitivo', 'breakfast', 'barbecue', 'masterclass', 'car', 'sup', 'kite'];
+export const PHOTO_NAMES = [...rooms.map((r) => r.photos), 'terrace', 'aperitivo', 'breakfast', 'barbecue', 'masterclass', 'car', 'sup', 'kite'];
 
 function find(folder, name) {
   const pattern = new RegExp(`^${name}(-\\d+)?\\.(jpe?g|png|webp|avif)$`, 'i');
@@ -34,7 +34,6 @@ export const exampleSources = {
   corallo: ['a-bedroom-with-a-large-bed-and-a-red-rug-q4SrQzYYoVU', 'a-white-toilet-sitting-next-to-a-walk-in-shower-dZYYr4rO3DI', 'table-lamp-on-white-wooden-nightstand-beside-bed-PhwbTwdZ3f4'],
   maestrale: ['a-clean-bright-bedroom-with-a-large-bed-L9GsIbPCXKU', 'modern-bathroom-with-marble-vanity-Clf1Y2aiLI8', 'a-glowing-lamp-sits-next-to-a-vase-and-books--Gem15xQAE4'],
   terrace: ['a-table-and-chairs-outside-6V7eOl67DM0'],
-  kitchen: ['oranges-in-a-basket-with-a-kettle-on-a-stove-A9s_dQimpwU'],
   aperitivo: ['charcuterie-board-with-meats-cheese-olives-and-bread-MWIGVmMZmVU', 'clear-wine-glass-with-orange-liquid-qO0Ll8cEc8M'],
   breakfast: ['a-table-with-a-plate-of-food-and-cups-on-it-7hR8o0mhgbw'],
   barbecue: ['a-bunch-of-food-that-is-on-a-grill-C0ADkPMqhdQ'],
