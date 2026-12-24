@@ -26,8 +26,9 @@ export function homePage(lang) {
       </div>
     </article>`;
 
-  const extra = (name, text) => html`<article>${photo(name)}
-    <div class="line"><h3>${t.extras[name]}</h3>${price(extras[name].price, t.book.units[name])}</div><p>${text}</p></article>`;
+  const extra = (name, text, more = '') => html`<article>${photo(name)}
+    <div class="line"><h3>${t.extras[name]}</h3>${price(extras[name].price, t.book.units[name])}</div><p>${text}</p>${more}</article>`;
+  const transfer = html`<p class="transfer">${icon('plane')}<span><strong>${t.extras.transfer}: + ${f.money(extras.transfer.price)}</strong>, ${t.book.units.transfer}. ${h.rentTexts.transfer}</span></p>`;
 
   const now = today(site.timezone);
   const classes = recurring(extras.masterclass, addDays(now, 1), addDays(now, 90)).slice(0, 3);
@@ -124,10 +125,7 @@ export function homePage(lang) {
   <section class="band" id="rent">
     <h2>${h.rentTitle}</h2>
     <p class="lead">${h.rentIntro}</p>
-    <div class="table three">${rentals.map((item) => extra(item, h.rentTexts[item]))}</div>
-    <article class="transfer">${icon('plane')}
-      <div><h3>${t.extras.transfer}</h3><p>${h.rentTexts.transfer}</p></div>
-      ${price(extras.transfer.price, t.book.units.transfer)}</article>
+    <div class="table three">${rentals.map((item) => extra(item, h.rentTexts[item], item === 'car' && transfer))}</div>
   </section>
 
   <div class="book-bar" id="book-bar"><strong>${from}</strong> <a class="button" href="/${lang}/book">${h.cta}</a></div>`;

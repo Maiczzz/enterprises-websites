@@ -38,7 +38,6 @@ export function prepare(input, now = today(site.timezone)) {
 
   const extras = {};
   if (input.extras?.breakfast === true) extras.breakfast = { people: guests, mornings: nights };
-  if (input.extras?.transfer) extras.transfer = { roundTrip: true };
   const { barbecue, masterclass } = input.extras ?? {};
   if (barbecue) {
     check(isDate(barbecue.date) && barbecue.date >= checkIn && barbecue.date < checkOut, 'extras');
@@ -57,6 +56,10 @@ export function prepare(input, now = today(site.timezone)) {
     check(isDate(r.from) && r.from >= checkIn && wholeNumber(r.days, 1, nights + 1) && addDays(r.from, r.days - 1) <= checkOut, 'extras');
     check(wholeNumber(r.quantity, 1, extraConfig[item].units), 'extras');
     extras[item] = { from: r.from, days: r.days, quantity: r.quantity };
+  }
+  if (input.extras?.transfer) {
+    check(extras.car, 'extras'); // the transfer is part of the car rental
+    extras.transfer = { roundTrip: true };
   }
 
   const name = oneLine(input.name, 100);

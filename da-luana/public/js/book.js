@@ -79,6 +79,7 @@ function tidy() {
     r.quantity = Math.min(r.quantity, leftOn(item, r.from));
     r.days = Math.min(r.days, longestRent(item, r.from, r.quantity));
   }
+  if (!state.car) state.transfer = false; // the transfer comes with the car only
   for (const x of [state.barbecue, state.masterclass]) if (x) x.people = Math.min(x.people, state.guests);
 }
 
@@ -137,13 +138,16 @@ function drawExtras() {
       <div class="field"><label for="${name}-date">${esc(label)}</label><select id="${name}-date" data-key="${name}-date" data-extra="${name}">
         ${list.map((d) => `<option value="${d}" ${d === state[name].date ? 'selected' : ''}>${esc(midDate(d))}</option>`).join('')}</select></div>
       <div><span class="label">${esc(t.people)}</span>${stepper(`${name}.people`, state[name].people, 1, state.guests, `${extraNames[name]}, ${t.people}`)}</div></div>` : '';
+  const transfer = () => `<label class="add-on"><input type="checkbox" data-key="transfer" data-check="transfer" ${state.transfer ? 'checked' : ''}>
+      <span><strong>${esc(extraNames.transfer)}: + ${money(extras.transfer.price)}</strong>, ${esc(t.units.transfer)}<span>${esc(t.transferLine)}</span></span></label>`;
   const rental = (item) => {
     const r = state[item], starts = rentStarts(item);
     const more = r ? `<div class="when">
       <div class="field"><label for="${item}-from">${esc(t.from)}</label><select id="${item}-from" data-key="${item}-from" data-from="${item}">
         ${starts.map((d) => `<option value="${d}" ${d === r.from ? 'selected' : ''}>${esc(midDate(d))}</option>`).join('')}</select></div>
       <div><span class="label">${esc(t.days)}</span>${stepper(`${item}.days`, r.days, 1, longestRent(item, r.from, r.quantity), `${extraNames[item]}, ${t.days}`)}</div>
-      ${extras[item].units > 1 ? `<div><span class="label">${esc(t.quantity)}</span>${stepper(`${item}.quantity`, r.quantity, 1, leftOn(item, r.from), `${extraNames[item]}, ${t.quantity}`)}</div>` : ''}</div>` : '';
+      ${extras[item].units > 1 ? `<div><span class="label">${esc(t.quantity)}</span>${stepper(`${item}.quantity`, r.quantity, 1, leftOn(item, r.from), `${extraNames[item]}, ${t.quantity}`)}</div>` : ''}
+      ${item === 'car' ? transfer() : ''}</div>` : '';
     return row(item, starts.length ? t[`${item}Line`] : t.rentedOut, more, !starts.length);
   };
   const row = (name, line, more = '', off = false) => `<li class="choice${state[name] ? ' on' : ''}">
@@ -155,7 +159,7 @@ function drawExtras() {
     ${row('breakfast', t.breakfastLine)}
     ${row('barbecue', t.barbecueLine, when('barbecue', evenings(), t.evening))}
     ${row('masterclass', options.length ? fill(t.masterclassLine, extras.masterclass) : noClass, when('masterclass', options, t.day), !options.length)}</ul>
-    <h3>${esc(t.rentTitle)}</h3><ul class="choices">${rentals.map(rental).join('')}${row('transfer', t.transferLine)}</ul>`);
+    <h3>${esc(t.rentTitle)}</h3><ul class="choices">${rentals.map(rental).join('')}</ul>`);
 }
 $('extra-list').addEventListener('change', (e) => {
   const { check, extra, from } = e.target.dataset;
@@ -195,7 +199,7 @@ function chosenExtras() {
   if (state.breakfast) x.breakfast = { people: state.guests, mornings: nights() };
   if (state.barbecue) x.barbecue = state.barbecue;
   for (const name of ['masterclass', ...rentals]) if (state[name]) x[name] = state[name];
-  if (state.transfer) x.transfer = { roundTrip: true };
+  if (state.car && state.transfer) x.transfer = { roundTrip: true };
   if (x.masterclass) x.masterclass = { ...x.masterclass, time: extras.masterclass.start };
   return x;
 }

@@ -156,10 +156,10 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
 .table .line { margin: 18px 0 6px; }
 .table article p:last-child { margin: 0; max-width: 34em; }
 
-/* the airport transfer, under the rentals */
-.transfer { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 24px; align-items: center; margin-top: clamp(36px, 5vw, 56px); padding: 24px 28px; border-radius: var(--round); background: var(--tint); }
-.transfer .icon { width: 34px; height: 34px; color: var(--sea); }
-.transfer p { margin: 4px 0 0; }
+/* the airport transfer, an add-on of the rental car */
+.table .transfer { display: flex; gap: 12px; margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--tint); }
+.transfer .icon { color: var(--sea); }
+.when .add-on { flex: 1 0 100%; padding-top: 14px; border-top: 1px solid rgb(12 37 54 / .2); }
 
 /* the masterclass: the one dark, full-width moment of the page */
 .class { display: grid; grid-template-columns: 1fr 1fr; background: var(--sea); color: #fff; }
@@ -391,8 +391,6 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
   .table, .fields, footer, .sights, .places { grid-template-columns: minmax(0, 1fr); }
   .sights img { height: 62vw; }
   .words { padding-top: 88px; }
-  .transfer { grid-template-columns: auto 1fr; padding: 20px; }
-  .transfer .price { grid-column: 2; }
   .person, .person:first-child { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 0; }
   .person:first-child div { padding: 4px 20px 24px; }
   .person:not(:first-child) img { max-width: 260px; }

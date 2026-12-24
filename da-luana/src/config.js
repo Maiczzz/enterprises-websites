@@ -38,9 +38,9 @@ export const extras = {
   breakfast: { price: 1500 }, // per person per morning
   barbecue: { price: 5000 }, // per person, by reservation; guests never use it on their own
   masterclass: { price: 7000, firstDate: '2027-01-09', everyDays: 14, start: '10:00', lunch: '12:30' }, // per person
-  transfer: { price: 10000 }, // per booking: Cagliari airport to the B&B and back
   // Rentals, per day. `units` is how many you own: the site never rents out more than that on one day.
   car: { price: 3000, units: 1 },
+  transfer: { price: 10000 }, // only together with the car, once per booking: Cagliari airport to the B&B and back
   sup: { price: 4000, units: 1 },
   kite: { price: 4000, units: 1 },
 };

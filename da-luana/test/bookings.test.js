@@ -32,10 +32,12 @@ test('prices breakfast per person per day, the cooked barbecue per person, renta
   assert.equal(p.total, 3 * 11900 + 2 * 3 * 1500 + 2 * 5000 + 4 * 3000 + 4000);
 });
 
-test('the airport transfer has one price for the whole booking', () => {
-  const p = prepare(request({ guests: 1, extras: { transfer: true } }));
-  assert.deepEqual(p.extras, { transfer: { roundTrip: true } });
-  assert.equal(p.total - prepare(request({ guests: 1, extras: {} })).total, 10000);
+test('the airport transfer comes only with the car, at one price for the booking', () => {
+  const car = { from: day(10), days: 2, quantity: 1 };
+  const both = prepare(request({ extras: { car, transfer: true } }));
+  assert.deepEqual(both.extras.transfer, { roundTrip: true });
+  assert.equal(both.total - prepare(request({ extras: { car } })).total, 10000);
+  assert.throws(() => prepare(request({ extras: { transfer: true } })), fails('extras'));
 });
 
 test('an extra without a price gives null, not zero', () => {
