@@ -1,8 +1,10 @@
+import de from './de.js';
 import en from './en.js';
 import fr from './fr.js';
 import it from './it.js';
+import nl from './nl.js';
 
-export const dictionaries = { en, it, fr };
+export const dictionaries = { en, it, fr, de, nl };
 export const languages = Object.keys(dictionaries);
 
 /** Fills {placeholders}. */

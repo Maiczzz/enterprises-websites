@@ -4,6 +4,7 @@ import { createApp } from '../src/app.js';
 import { openStore } from '../src/bookings.js';
 import { site } from '../src/config.js';
 import { addDays, today } from '../src/dates.js';
+import { dictionaries, languages } from '../src/i18n/index.js';
 import { guestEmail, ownerEmail } from '../src/mail.js';
 import { examplesOf, exampleSources, PHOTO_NAMES, sardiniaCredits } from '../src/photos.js';
 
@@ -26,7 +27,7 @@ const stay = (over) => ({
 });
 
 test('pages exist in every language', async () => {
-  for (const path of ['/en', '/it', '/en/book', '/it/book', '/en/privacy', '/it/privacy', '/en/credits', '/it/credits', '/fr', '/fr/book', '/fr/privacy', '/fr/credits']) {
+  for (const path of languages.flatMap((lang) => ['', '/book', '/privacy', '/credits'].map((page) => `/${lang}${page}`))) {
     const r = await fetch(base + path);
     assert.equal(r.status, 200, path);
     assert.match(await r.text(), new RegExp(`<html lang="${path.slice(1, 3)}">`));
@@ -64,6 +65,15 @@ test('a French booking gets a French email, and the owner sees the language', as
   assert.match(guestEmail(booking).text, /Apéritif de bienvenue.*compris/);
   assert.match(guestEmail(booking).text, /Total\u00a0: /);
   assert.match(ownerEmail(booking, 'owner@example.com').text, /Lingua: francese/);
+});
+
+test('emails work in every language', () => {
+  for (const lang of languages) {
+    const booking = { ...announced[0], lang };
+    assert.ok(guestEmail(booking).text.includes(dictionaries[lang].mail.confirmed), lang);
+    const [, name] = ownerEmail(booking, 'owner@example.com').text.match(/Lingua: (.*)/);
+    assert.notEqual(name, 'undefined', lang);
+  }
 });
 
 test('emails escape what guests type', () => {

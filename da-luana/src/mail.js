@@ -79,7 +79,7 @@ export function ownerEmail(b, to) {
     ...layout({
       lang: 'it',
       heading: `Nuova prenotazione di ${b.name}`,
-      intro: [`Telefono: ${b.phone}`, `Email: ${b.email}`, `Lingua: ${{ it: 'italiano', en: 'inglese', fr: 'francese' }[b.lang]}`],
+      intro: [`Telefono: ${b.phone}`, `Email: ${b.email}`, `Lingua: ${{ it: 'italiano', en: 'inglese', fr: 'francese', de: 'tedesco', nl: 'olandese' }[b.lang]}`],
       rows: rowsFor(b, 'it').map(([k, v]) => [k === 'Le tue note' ? 'Note dell’ospite' : k, v]),
       closing: [`Gestisci le prenotazioni: ${site.url}/admin`],
     }),

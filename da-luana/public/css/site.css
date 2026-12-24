@@ -377,3 +377,15 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
   .choice .price span { display: inline; max-width: none; margin-left: 6px; }
   .when { padding-left: 0; }
 }
+@media (max-width: 400px) {
+  .top { flex-wrap: nowrap; column-gap: 6px; }
+  .top .brand { font-size: 1.2rem; white-space: nowrap; }
+  .langs summary { gap: 6px; padding-inline: 4px; font-size: .95rem; }
+  .steps ol { gap: 5px; }
+  .steps a { font-size: .78rem; }
+}
+@media (max-width: 340px) {
+  .slot { padding-inline: 8px; }
+  .slot .value { font-size: .95rem; }
+  .steps a { font-size: .68rem; }
+}

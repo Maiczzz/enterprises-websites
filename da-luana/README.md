@@ -1,6 +1,6 @@
 # B&B Da Luana
 
-Website and booking system for the B&B Da Luana in San Giovanni Suergiu, in English, Italian and French.
+Website and booking system for the B&B Da Luana in San Giovanni Suergiu, in English, Italian, French, German and Dutch.
 
 ## Run it
 
@@ -25,7 +25,7 @@ For the owner's page at `/admin`, copy `.env.example` to `.env` and set `ADMIN_P
 | --- | --- |
 | Room names, prices, extras, rentals, masterclass dates, address, CIN/IUN, check-in times | `src/config.js` |
 | Email, phone, mail account, passwords | `.env` |
-| Texts | `src/i18n/en.js`, `it.js` and `fr.js` |
+| Texts | `src/i18n/en.js`, `it.js`, `fr.js`, `de.js`, `nl.js` |
 | Photos | `public/photos` |
 | Colours and layout | `public/css/site.css` |
 | Photo credits | `src/photos.js`, shown at `/en/credits` |
