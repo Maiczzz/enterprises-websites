@@ -28,9 +28,9 @@ export default {
     chooseRoom: 'Controlla le date',
 
     aperitivoTitle: 'Luana ti accoglie con un aperitivo',
-    aperitivoText: 'Il primo giorno l’aperitivo lo offriamo noi. Luana ti versa da bere e porta in tavola un tagliere di salumi e formaggi tipici, presi direttamente dai produttori locali.',
-    aperitivoPoints: ['Spritz, Cava o vino bianco', 'Un tagliere di salumi e formaggi', 'Tipici, direttamente dai produttori locali'],
-    aperitivoIncluded: 'Tutto incluso nel soggiorno',
+    aperitivoText: 'Il primo giorno Luana ti accoglie con un drink a tua scelta e un tagliere di salumi e formaggi tipici, presi direttamente dai produttori locali.',
+    aperitivoPoints: ['1 drink a scelta: Spritz, Spumante o vino bianco', 'Un tagliere di salumi e formaggi', 'Tipici, direttamente dai produttori locali'],
+    aperitivoIncluded: '1 drink a persona e tagliere, inclusi nel soggiorno',
 
     includedTitle: 'Incluso con ogni camera',
     included: [
@@ -39,13 +39,13 @@ export default {
       ['Cucina comune', 'Per cucinare quello che hai trovato al mercato.'],
       ['Terrazza Martini', 'La nostra terrazza, comune a tutti gli ospiti, per mattine lente e serate lunghe.'],
       ['Macchina del caffè', 'Con le cialde, quando ne hai voglia.'],
-      ['Barbecue', 'Da accendere quando vuoi.'],
+      ['Aperitivo di benvenuto', 'Il primo giorno: un drink a scelta e un tagliere.'],
     ],
 
     extrasTitle: 'Colazione e barbecue',
     extrasIntro: 'Puoi aggiungerli mentre prenoti la camera.',
     breakfastText: 'Inizia la giornata alla nostra tavola. Dillo quando prenoti e la troverai pronta ogni mattina del soggiorno.',
-    barbecueText: 'Il barbecue è a tua disposizione, gratis. Se invece vuoi solo sederti a tavola, cucina Luana: tutto incluso, con il vino della casa.',
+    barbecueText: 'Luana accende il barbecue e cucina per te: tutto incluso, con il vino della casa. Solo su prenotazione: scegli la sera quando prenoti la camera.',
     classTitle: 'Da zero ai tuoi primi culurgiones',
     classText: 'I culurgiones sono la pasta ripiena della Sardegna, chiusi uno a uno a mano con una cucitura a spiga di grano. Luana ti spiega come si fanno e ti aiuta passo dopo passo, anche se non hai mai toccato un impasto. Poi ci sediamo tutti a pranzo e mangiamo i culurgiones che ha preparato per noi.',
     classSteps: ['L’impasto', 'Il ripieno', 'La chiusura a mano', 'Il pranzo insieme'],
@@ -79,6 +79,26 @@ export default {
     ],
     mapLink: 'Apri San Giovanni Suergiu sulla mappa',
 
+  },
+
+  about: {
+    title: 'Chi siamo',
+    description: 'Luana, Dennis e Michael: le persone che ti accolgono al B&B Da Luana, a San Giovanni Suergiu, in Sardegna.',
+    heading: 'Chi ti accoglie al B&B Da Luana',
+    intro: 'Tre mestieri diversi, una sola idea di ospitalità: farti sentire a casa, in Sardegna.',
+    meet: 'Conosci Luana, Dennis e Michael',
+    people: {
+      luana: { role: 'Proprietaria e anima del B&B', text: [
+        'Per Luana la Sardegna non è uno sfondo: è casa, radici e carattere. La porta in tavola con i salumi e i formaggi dei produttori locali, la accende con il fuoco del barbecue e la chiude a mano, un culurgione alla volta.',
+        'Il B&B porta il suo nome per un motivo semplice: qui sei ospite suo, non un numero di camera.',
+      ] },
+      dennis: { role: 'Customer Experience Executive', text: [
+        'Dieci anni di hospitality insegnano che i dettagli si notano sempre. Dennis li cura prima ancora che tu debba chiedere: dalla prima domanda all’ultimo saluto, l’obiettivo è un soggiorno che fila liscio.',
+      ] },
+      michael: { role: 'Operations, Data & Security Lead', text: [
+        'La regia dietro le quinte. Michael coordina il lavoro di ogni giorno e tiene al sicuro dati e prenotazioni, con il rigore di chi si occupa di Data e AI in una banca belga. Tu pensa al mare.',
+      ] },
+    },
   },
 
   gallery: { of: 'Foto di', previous: 'Foto precedente', next: 'Foto successiva', example: 'Foto di esempio', examples: 'Foto di esempio' },
@@ -130,7 +150,7 @@ export default {
     optional: 'Facoltativo',
     breakfastLine: 'Ogni mattina, per tutti gli ospiti della prenotazione.',
     foodTitle: 'A tavola', rentTitle: 'A noleggio',
-    barbecueLine: 'Una sera del soggiorno, tutto incluso, con il vino della casa. Usare il barbecue da soli è gratis.',
+    barbecueLine: 'Solo su prenotazione, per una sera del soggiorno. Cucina Luana: tutto incluso, con il vino della casa.',
     masterclassLine: 'Dalle {start}: due ore con Luana, passo dopo passo fino ai tuoi primi culurgiones. Pranzo alle {lunch} incluso.',
     carLine: 'Per i giorni che scegli.', supLine: 'Per i giorni che scegli.', kiteLine: 'Per i giorni che scegli.',
     rentedOut: 'Già noleggiata nelle tue date.',
@@ -155,7 +175,7 @@ export default {
     toConfirm: 'Da confermare', priceToConfirm: 'Prezzo da confermare',
     units: { room: 'a notte', breakfast: 'a persona, al giorno', barbecue: 'a persona, tutto incluso', masterclass: 'a persona', car: 'al giorno', sup: 'al giorno', kite: 'al giorno' },
     plusExtras: 'Più gli extra “da confermare”. Ti diremo il prezzo prima del soggiorno.',
-    aperitivo: 'Aperitivo di benvenuto', included: 'Incluso',
+    aperitivo: 'Aperitivo di benvenuto (1 drink a persona)', included: 'Incluso',
     payLater: 'Non paghi nulla adesso. Si paga in struttura.',
     next: 'Continua',
     submit: 'Conferma la prenotazione', submitting: 'Prenotazione in corso…',

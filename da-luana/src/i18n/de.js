@@ -28,9 +28,9 @@ export default {
     chooseRoom: 'Termine prüfen',
 
     aperitivoTitle: 'Luana begrüßt Sie mit einem Aperitivo',
-    aperitivoText: 'Am ersten Tag laden wir Sie zum Aperitivo ein. Luana schenkt Ihnen etwas zu trinken ein und bringt ein Tagliere, ein Brett mit typischen Salumi und Käse, direkt von Erzeugern aus der Gegend.',
-    aperitivoPoints: ['Spritz, Cava oder Weißwein', 'Ein Tagliere mit Salumi und Käse', 'Typisch und direkt von Erzeugern aus der Gegend'],
-    aperitivoIncluded: 'Alles inklusive bei Ihrem Aufenthalt',
+    aperitivoText: 'Am ersten Tag begrüßt Luana Sie mit einem Getränk Ihrer Wahl und einem Tagliere, einem Brett mit typischen Salumi und Käse, direkt von Erzeugern aus der Gegend.',
+    aperitivoPoints: ['1 Getränk Ihrer Wahl: Spritz, Spumante oder Weißwein', 'Ein Tagliere mit Salumi und Käse', 'Typisch und direkt von Erzeugern aus der Gegend'],
+    aperitivoIncluded: '1 Getränk pro Person und das Tagliere, inklusive bei Ihrem Aufenthalt',
 
     includedTitle: 'In jedem Zimmer inbegriffen',
     included: [
@@ -39,13 +39,13 @@ export default {
       ['Gemeinschaftsküche', 'Kochen Sie, was Sie auf dem Markt gefunden haben.'],
       ['Terrazza Martini', 'Unsere Terrasse für alle Gäste, für ruhige Morgen und lange Abende.'],
       ['Kaffeemaschine', 'Mit Kaffeepads, wann immer Sie möchten.'],
-      ['Grill', 'Zünden Sie ihn an, wann Sie möchten.'],
+      ['Begrüßungs-Aperitivo', 'Am ersten Tag: ein Getränk Ihrer Wahl und ein Tagliere.'],
     ],
 
     extrasTitle: 'Frühstück und Grillen',
     extrasIntro: 'Beides können Sie bei der Zimmerbuchung dazunehmen.',
     breakfastText: 'Beginnen Sie den Tag an unserem Tisch. Sagen Sie uns bei der Buchung Bescheid, dann steht das Frühstück jeden Morgen Ihres Aufenthalts bereit.',
-    barbecueText: 'Den Grill können Sie kostenlos benutzen. Wenn Sie sich lieber zurücklehnen, kocht Luana für Sie: alles inklusive, mit Hauswein.',
+    barbecueText: 'Luana macht den Grill an und kocht für Sie: alles inklusive, mit Hauswein. Nur auf Vorbestellung: Wählen Sie den Abend bei der Zimmerbuchung.',
     classTitle: 'Von null zu Ihren ersten Culurgiones',
     classText: 'Culurgiones sind Sardiniens gefüllte Pasta, jede einzelne von Hand verschlossen, mit einer Naht wie eine Weizenähre. Luana erklärt, wie sie gemacht werden, und hilft Ihnen Schritt für Schritt, auch wenn Sie noch nie einen Pastateig in der Hand hatten. Danach setzen wir uns alle zum Mittagessen und essen Culurgiones, die sie für uns vorbereitet hat.',
     classSteps: ['Der Teig', 'Die Füllung', 'Das Verschließen von Hand', 'Gemeinsam essen'],
@@ -78,6 +78,26 @@ export default {
       ['Carbonia', 'Etwa 4 km entfernt, die Stadt, die rund um ihr Kohlebergwerk entstand.'],
     ],
     mapLink: 'San Giovanni Suergiu auf der Karte öffnen',
+  },
+
+  about: {
+    title: 'Über uns',
+    description: 'Luana, Dennis und Michael: die Menschen, die Sie im B&B Da Luana in San Giovanni Suergiu auf Sardinien empfangen.',
+    heading: 'Die Menschen hinter dem B&B Da Luana',
+    intro: 'Drei verschiedene Berufe, eine Idee von Gastfreundschaft: Sie sollen sich auf Sardinien zu Hause fühlen.',
+    meet: 'Lernen Sie Luana, Dennis und Michael kennen',
+    people: {
+      luana: { role: 'Inhaberin und Seele des B&B', text: [
+        'Für Luana ist Sardinien keine Kulisse, sondern Zuhause, Wurzeln und Charakter. Sie bringt die Insel auf den Tisch: mit Salumi und Käse von Erzeugern aus der Gegend, mit dem Feuer des Grills und mit Culurgiones, die sie einzeln von Hand verschließt.',
+        'Das B&B trägt aus einem einfachen Grund ihren Namen: Hier sind Sie bei ihr zu Gast und keine Zimmernummer.',
+      ] },
+      dennis: { role: 'Customer Experience Executive', text: [
+        'Zehn Jahre in Hotellerie und Gastgewerbe lehren eines: Details fallen immer auf. Dennis kümmert sich darum, noch bevor Sie fragen müssen. Von der ersten Frage bis zum Abschied ist das Ziel ein Aufenthalt, bei dem alles rundläuft.',
+      ] },
+      michael: { role: 'Operations, Data & Security Lead', text: [
+        'Die Regie hinter den Kulissen. Michael koordiniert die tägliche Arbeit und schützt Daten und Buchungen, mit der Sorgfalt, die Data und KI in einer belgischen Bank verlangen. Sie denken einfach ans Meer.',
+      ] },
+    },
   },
 
   gallery: { of: 'Fotos von', previous: 'Vorheriges Foto', next: 'Nächstes Foto', example: 'Beispielfoto', examples: 'Beispielfotos' },
@@ -129,7 +149,7 @@ export default {
     optional: 'Optional',
     breakfastLine: 'Jeden Morgen, für alle Gäste Ihrer Buchung.',
     foodTitle: 'Bei Tisch', rentTitle: 'Zum Mieten',
-    barbecueLine: 'An einem Abend Ihres Aufenthalts, alles inklusive, mit Hauswein. Selbst grillen ist kostenlos.',
+    barbecueLine: 'Nur auf Vorbestellung, für einen Abend Ihres Aufenthalts. Luana kocht: alles inklusive, mit Hauswein.',
     masterclassLine: 'Ab {start} Uhr: zwei Stunden mit Luana, Schritt für Schritt zu Ihren ersten Culurgiones. Das Mittagessen um {lunch} Uhr ist inbegriffen.',
     carLine: 'Für die Tage Ihrer Wahl.', supLine: 'Für die Tage Ihrer Wahl.', kiteLine: 'Für die Tage Ihrer Wahl.',
     rentedOut: 'An Ihren Daten schon vermietet.',
@@ -154,7 +174,7 @@ export default {
     toConfirm: 'Noch offen', priceToConfirm: 'Preis noch offen',
     units: { room: 'pro Nacht', breakfast: 'pro Person und Tag', barbecue: 'pro Person, alles inklusive', masterclass: 'pro Person', car: 'pro Tag', sup: 'pro Tag', kite: 'pro Tag' },
     plusExtras: 'Dazu kommen die Extras mit dem Hinweis „noch offen“. Den Preis nennen wir Ihnen vor Ihrem Aufenthalt.',
-    aperitivo: 'Begrüßungs-Aperitivo', included: 'Inklusive',
+    aperitivo: 'Begrüßungs-Aperitivo (1 Getränk pro Person)', included: 'Inklusive',
     payLater: 'Jetzt müssen Sie nichts bezahlen. Sie zahlen im B&B.',
     next: 'Weiter',
     submit: 'Buchung bestätigen', submitting: 'Wird gebucht…',

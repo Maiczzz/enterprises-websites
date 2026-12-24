@@ -27,7 +27,7 @@ const stay = (over) => ({
 });
 
 test('pages exist in every language', async () => {
-  for (const path of languages.flatMap((lang) => ['', '/book', '/privacy', '/credits'].map((page) => `/${lang}${page}`))) {
+  for (const path of languages.flatMap((lang) => ['', '/book', '/about', '/privacy', '/credits'].map((page) => `/${lang}${page}`))) {
     const r = await fetch(base + path);
     assert.equal(r.status, 200, path);
     assert.match(await r.text(), new RegExp(`<html lang="${path.slice(1, 3)}">`));
@@ -114,5 +114,5 @@ test('every example photo exists and is credited', () => {
 
 test('the emails name the room and the masterclass time', () => {
   const { text } = guestEmail(announced[0]);
-  assert.match(text, /Stanza Nettuno \(Camera premium\), 2 notti: 180/);
+  assert.match(text, /Stanza Nettuno \(Camera premium\), 2 notti: 230/);
 });

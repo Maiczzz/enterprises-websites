@@ -28,6 +28,7 @@ For the owner's page at `/admin`, copy `.env.example` to `.env` and set `ADMIN_P
 | Texts | `src/i18n/en.js`, `it.js`, `fr.js`, `de.js`, `nl.js` |
 | Photos | `public/photos` |
 | Colours and layout | `public/css/site.css` |
+| About us page | texts in `src/i18n` (`about`), portraits in `public/img/team` |
 | Photo credits | `src/photos.js`, shown at `/en/credits` |
 
 At start, the server prints the settings that are still empty.

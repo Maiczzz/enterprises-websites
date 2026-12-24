@@ -5,6 +5,7 @@ import { BookingError } from './bookings.js';
 import { rules, site } from './config.js';
 import { addDays, today } from './dates.js';
 import { languages } from './i18n/index.js';
+import { aboutPage } from './views/about.js';
 import { adminPage } from './views/admin.js';
 import { bookPage } from './views/book.js';
 import { homePage } from './views/home.js';
@@ -51,6 +52,7 @@ export function createApp({ store, mailer, adminPassword, trustProxy = false }) 
   for (const lang of languages) {
     app.get(`/${lang}`, (req, res) => res.send(homePage(lang)));
     app.get(`/${lang}/book`, (req, res) => res.send(bookPage(lang)));
+    app.get(`/${lang}/about`, (req, res) => res.send(aboutPage(lang)));
     app.get(`/${lang}/privacy`, (req, res) => res.send(privacyPage(lang)));
     app.get(`/${lang}/credits`, (req, res) => res.send(creditsPage(lang)));
   }

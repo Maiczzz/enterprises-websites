@@ -28,9 +28,9 @@ export default {
     chooseRoom: 'Data bekijken',
 
     aperitivoTitle: 'Luana verwelkomt je met een aperitivo',
-    aperitivoText: 'Op je eerste dag trakteren wij op een aperitivo. Luana schenkt je iets te drinken in en zet een tagliere op tafel, een plank met typische salumi en kazen, rechtstreeks van lokale producenten.',
-    aperitivoPoints: ['Spritz, Cava of witte wijn', 'Een tagliere met salumi en kazen', 'Typisch en rechtstreeks van lokale producenten'],
-    aperitivoIncluded: 'Alles inbegrepen bij je verblijf',
+    aperitivoText: 'Op je eerste dag verwelkomt Luana je met een drankje naar keuze en een tagliere, een plank met typische salumi en kazen, rechtstreeks van lokale producenten.',
+    aperitivoPoints: ['1 drankje naar keuze: Spritz, Spumante of witte wijn', 'Een tagliere met salumi en kazen', 'Typisch en rechtstreeks van lokale producenten'],
+    aperitivoIncluded: '1 drankje per persoon en de tagliere, inbegrepen bij je verblijf',
 
     includedTitle: 'Inbegrepen bij elke kamer',
     included: [
@@ -39,13 +39,13 @@ export default {
       ['Gedeelde keuken', 'Kook met wat je op de markt hebt gevonden.'],
       ['Terrazza Martini', 'Ons terras voor alle gasten, voor rustige ochtenden en lange avonden.'],
       ['Koffiezetapparaat', 'Met koffiepads, wanneer je maar wilt.'],
-      ['Barbecue', 'Steek hem aan wanneer je wilt.'],
+      ['Welkomstaperitivo', 'Op je eerste dag: een drankje naar keuze en een tagliere.'],
     ],
 
     extrasTitle: 'Ontbijt en barbecue',
     extrasIntro: 'Je kunt ze toevoegen terwijl je je kamer boekt.',
     breakfastText: 'Begin de dag aan onze tafel. Laat het ons weten als je boekt, dan staat het ontbijt elke ochtend van je verblijf klaar.',
-    barbecueText: 'De barbecue mag je gratis gebruiken. Wil je liever achteroverleunen, dan kookt Luana voor je: alles inbegrepen, met huiswijn.',
+    barbecueText: 'Luana steekt de barbecue aan en kookt voor je: alles inbegrepen, met huiswijn. Alleen op reservering: kies de avond als je je kamer boekt.',
     classTitle: 'Van nul naar je eerste culurgiones',
     classText: 'Culurgiones zijn de gevulde pasta van Sardinië, stuk voor stuk met de hand gesloten met een naad als een korenaar. Luana legt uit hoe je ze maakt en helpt je stap voor stap, ook als je nog nooit pastadeeg hebt aangeraakt. Daarna gaan we samen aan tafel en eten we culurgiones die zij voor ons heeft klaargemaakt.',
     classSteps: ['Het deeg', 'De vulling', 'Sluiten met de hand', 'Samen lunchen'],
@@ -78,6 +78,26 @@ export default {
       ['Carbonia', 'Ongeveer 4 km verderop, de stad die rond haar kolenmijn is gebouwd.'],
     ],
     mapLink: 'Open San Giovanni Suergiu op de kaart',
+  },
+
+  about: {
+    title: 'Over ons',
+    description: 'Luana, Dennis en Michael: de mensen die je verwelkomen bij B&B Da Luana in San Giovanni Suergiu, Sardinië.',
+    heading: 'De mensen achter B&B Da Luana',
+    intro: 'Drie verschillende vakken, één idee van gastvrijheid: dat jij je thuis voelt op Sardinië.',
+    meet: 'Maak kennis met Luana, Dennis en Michael',
+    people: {
+      luana: { role: 'Eigenares en ziel van de B&B', text: [
+        'Voor Luana is Sardinië geen decor, maar thuis, wortels en karakter. Ze brengt het eiland op tafel: met salumi en kazen van lokale producenten, met het vuur van de barbecue en met culurgiones die ze een voor een met de hand sluit.',
+        'De B&B draagt haar naam om een simpele reden: hier ben je bij haar te gast en geen kamernummer.',
+      ] },
+      dennis: { role: 'Customer Experience Executive', text: [
+        'Tien jaar in de hospitality leert je dat details altijd opvallen. Dennis zorgt ervoor nog voordat je iets hoeft te vragen: van je eerste vraag tot het afscheid is het doel een verblijf dat soepel verloopt.',
+      ] },
+      michael: { role: 'Operations, Data & Security Lead', text: [
+        'De regie achter de schermen. Michael coördineert het dagelijkse werk en houdt gegevens en boekingen veilig, met de precisie die Data en AI bij een Belgische bank vragen. Jij denkt alleen aan de zee.',
+      ] },
+    },
   },
 
   gallery: { of: 'Foto’s van', previous: 'Vorige foto', next: 'Volgende foto', example: 'Voorbeeldfoto', examples: 'Voorbeeldfoto’s' },
@@ -129,7 +149,7 @@ export default {
     optional: 'Optioneel',
     breakfastLine: 'Elke ochtend, voor iedereen in je boeking.',
     foodTitle: 'Aan tafel', rentTitle: 'Te huur',
-    barbecueLine: 'Eén avond van je verblijf, alles inbegrepen, met huiswijn. Zelf barbecueën is gratis.',
+    barbecueLine: 'Alleen op reservering, voor één avond van je verblijf. Luana kookt: alles inbegrepen, met huiswijn.',
     masterclassLine: 'Vanaf {start} uur: twee uur met Luana, stap voor stap naar je eerste culurgiones. De lunch om {lunch} uur is inbegrepen.',
     carLine: 'Voor de dagen die je kiest.', supLine: 'Voor de dagen die je kiest.', kiteLine: 'Voor de dagen die je kiest.',
     rentedOut: 'Al verhuurd op jouw data.',
@@ -154,7 +174,7 @@ export default {
     toConfirm: 'Nog te bevestigen', priceToConfirm: 'Prijs nog te bevestigen',
     units: { room: 'per nacht', breakfast: 'per persoon, per dag', barbecue: 'per persoon, alles inbegrepen', masterclass: 'per persoon', car: 'per dag', sup: 'per dag', kite: 'per dag' },
     plusExtras: 'Plus de extra’s met “nog te bevestigen”. We laten je de prijs vóór je verblijf weten.',
-    aperitivo: 'Welkomstaperitivo', included: 'Inbegrepen',
+    aperitivo: 'Welkomstaperitivo (1 drankje per persoon)', included: 'Inbegrepen',
     payLater: 'Je hoeft nu niets te betalen. Je betaalt in de B&B.',
     next: 'Verder',
     submit: 'Boeking bevestigen', submitting: 'Bezig met boeken…',

@@ -33,7 +33,8 @@ export function homePage(lang) {
   const classes = recurring(extras.masterclass, addDays(now, 1), addDays(now, 90)).slice(0, 3);
 
   const b = t.book;
-  const from = fill(h.from, { price: f.money(Math.min(...Object.values(roomTypes).map((r) => r.price))) });
+  const prices = Object.values(roomTypes).map((r) => r.price);
+  const from = fill(h.from, { price: f.money(Math.min(...prices)) });
   const dateButton = (id, label) => html`<button type="button" class="slot" id="${id}" aria-expanded="false" aria-controls="when"><span class="label">${label}</span> <span class="value">${h.searchDate}</span></button>`;
   // Without JavaScript the search is a plain link to the booking page.
   const search = html`
@@ -59,7 +60,7 @@ export function homePage(lang) {
   </section>
 
   <section class="welcome">
-    <p>${h.intro}</p>
+    <div><p>${h.intro}</p><p><a href="/${lang}/about">${t.about.meet}</a></p></div>
     <ul>${h.perks.map((text, i) => html`<li>${icon(['drinks', 'direct', 'pay', 'mail'][i])} ${text}</li>`)}</ul>
   </section>
 
@@ -83,7 +84,7 @@ export function homePage(lang) {
     <div class="included">
       <div>
         <h2>${h.includedTitle}</h2>
-        <dl>${h.included.map(([k, v], i) => html`<div>${icon(['shower', 'sheets', 'kitchen', 'terrace', 'coffee', 'barbecue'][i])}<dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
+        <dl>${h.included.map(([k, v], i) => html`<div>${icon(['shower', 'sheets', 'kitchen', 'terrace', 'coffee', 'drinks'][i])}<dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
       </div>
       <div class="house">${photo('terrace')}${photo('kitchen')}</div>
     </div>
@@ -130,7 +131,7 @@ export function homePage(lang) {
 
   const head = html`<script type="application/ld+json">${json({
     '@context': 'https://schema.org', '@type': 'BedAndBreakfast', name: site.name, url: site.url,
-    description: h.description, numberOfRooms: 3, priceRange: '€70-€90',
+    description: h.description, numberOfRooms: 3, priceRange: `€${Math.min(...prices) / 100}-€${Math.max(...prices) / 100}`,
     telephone: site.phone ?? undefined, email: site.email ?? undefined,
     address: { '@type': 'PostalAddress', streetAddress: site.address ?? undefined, addressLocality: site.town, addressRegion: 'Sardegna', addressCountry: 'IT' },
   })}</script>

@@ -21,7 +21,7 @@ test('prices rooms per night and the masterclass per person', () => {
     checkIn: classDay, checkOut: addDays(classDay, 2), guests: 4, rooms: ['premium', 'standard-1'],
     extras: { masterclass: { date: classDay, people: 3 } },
   }));
-  assert.equal(p.total, 2 * (9000 + 7000) + 3 * 7000);
+  assert.equal(p.total, 2 * (11500 + 8900) + 3 * 7000);
 });
 
 test('prices breakfast per person per day, the cooked barbecue per person, rentals per day', () => {
@@ -29,7 +29,7 @@ test('prices breakfast per person per day, the cooked barbecue per person, renta
     breakfast: true, barbecue: { date: day(10), people: 2 },
     car: { from: day(10), days: 4, quantity: 1 }, sup: { from: day(11), days: 1, quantity: 1 },
   } }));
-  assert.equal(p.total, 3 * 9000 + 2 * 3 * 1500 + 2 * 5000 + 4 * 3000 + 4000);
+  assert.equal(p.total, 3 * 11500 + 2 * 3 * 1500 + 2 * 5000 + 4 * 3000 + 4000);
 });
 
 test('an extra without a price gives null, not zero', () => {

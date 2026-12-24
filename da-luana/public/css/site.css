@@ -93,6 +93,7 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
 
 .welcome { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px clamp(28px, 6vw, 96px); align-items: center; padding: clamp(32px, 4vw, 56px) var(--gutter); background: var(--tint); }
 .welcome p { font-size: 1.2rem; margin: 0; }
+.welcome p + p { margin-top: .7em; font-size: 1.05rem; font-weight: 600; }
 .welcome ul { display: grid; gap: 12px; }
 .welcome li, .facts li { display: flex; align-items: center; gap: 10px; }
 .welcome li { font-weight: 600; }
@@ -187,6 +188,19 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
 .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(18px, 2.4vw, 36px); }
 .places div { border-top: 1px solid rgb(12 37 54 / .3); padding-top: 16px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 48px 0 0; }
+
+/* ---------- about us: Luana first and large, the others below ---------- */
+.team { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 72px) clamp(28px, 4vw, 56px); margin-top: 40px; }
+.person { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+.person:first-child { grid-column: 1 / -1; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 80px); padding-right: clamp(0px, 4vw, 56px); border-radius: 22px; overflow: hidden; background: var(--tint); }
+.person img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--round); }
+.person:first-child img { height: 100%; border-radius: 0; }
+.person:first-child div { padding: 28px 0; }
+.person h2 { margin: 0; }
+.person:first-child h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.person:first-child p { font-size: 1.15rem; }
+.person p:last-child { margin: 0; }
+.person .role { margin-bottom: .8em; color: var(--sea); font-weight: 650; }
 
 .prose > * { max-width: 40em; }
 .prose h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); }
@@ -313,23 +327,26 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
 .blocks li { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: baseline; border-top: 1px solid var(--line); padding: 8px 0; }
 
 /* ---------- smaller screens ---------- */
-@media (max-width: 1100px) {
-  .booking { grid-template-columns: minmax(0, 1fr) 280px; gap: 0 32px; }
+@media (max-width: 1320px) {
   .top { column-gap: 16px; }
   .top nav { gap: 18px; }
+}
+@media (max-width: 1100px) {
+  .booking { grid-template-columns: minmax(0, 1fr) 280px; gap: 0 32px; }
   .search { grid-template-columns: 1fr 1fr; gap: 6px; max-width: 620px; }
   .search > .button { min-height: 50px; }
   .when-panel { width: min(420px, 100%); }
   .months { grid-template-columns: 1fr; }
   .months table + table { display: none; }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
   .top nav { display: none; }
   .langs { margin-left: auto; }
 }
 @media (max-width: 860px) {
   .top { gap: 8px 18px; padding-block: 12px; }
   .welcome { grid-template-columns: minmax(0, 1fr); }
+  .team { grid-template-columns: minmax(0, 1fr); }
   .rooms, .room.premium, .aperitivo, .included, .class { grid-template-columns: minmax(0, 1fr); }
   .class .photo { min-height: 72vw; }
   .class > div:last-child { padding-left: var(--gutter); }
@@ -372,6 +389,9 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
   .table, .fields, footer, .sights, .places { grid-template-columns: minmax(0, 1fr); }
   .sights img { height: 62vw; }
   .words { padding-top: 88px; }
+  .person, .person:first-child { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 0; }
+  .person:first-child div { padding: 4px 20px 24px; }
+  .person:not(:first-child) img { max-width: 260px; }
   .choice, #extra-list .choice { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   .choice .price { padding-left: 38px; text-align: left; }
   .choice .price span { display: inline; max-width: none; margin-left: 6px; }
@@ -385,6 +405,7 @@ div.slot { display: flex; align-items: center; justify-content: space-between; g
   .steps a { font-size: .78rem; }
 }
 @media (max-width: 340px) {
+  .included dl { grid-template-columns: minmax(0, 1fr); }
   .slot { padding-inline: 8px; }
   .slot .value { font-size: .95rem; }
   .steps a { font-size: .68rem; }

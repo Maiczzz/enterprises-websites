@@ -48,6 +48,7 @@ export function layout({ lang, path, title, description, body, head, status, ove
       <a href="/${lang}#extras">${t.nav.extras}</a>
       <a href="/${lang}#rent">${t.nav.rent}</a>
       <a href="/${lang}#area">${t.nav.area}</a>
+      <a href="/${lang}/about">${t.about.title}</a>
     </nav>${languageMenu(lang, path)}
     ${path !== '/book' && html`<a class="button small" href="/${lang}/book">${t.nav.book}</a>`}
   </header>
@@ -62,6 +63,7 @@ export function layout({ lang, path, title, description, body, head, status, ove
       <p class="links">${site.email || site.phone ? contactLinks() : t.footer.soon}</p>
     </div>
     <div>
+      <p><a href="/${lang}/about">${t.about.title}</a></p>
       <p><a href="/${lang}/privacy">${t.footer.privacy}</a></p>
       <p><a href="/${lang}/credits">${t.footer.credits}</a></p>
       ${site.cin && html`<p>CIN ${site.cin}</p>`}
